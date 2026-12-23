@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem('ch-theme');var t=(s==='dark'||s==='light')?s:'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>{{TITLE}} · {{EDITION_NAME}}</title>
+<style>
+:root{
+  --bg:#FBFBFD;--card:#FFFFFF;--card-2:#F5F5F7;--card-glass:rgba(255,255,255,.86);
+  --ink:#1D1D1F;--ink-2:#515154;--muted:#6E6E73;
+  --border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.15);
+  --accent:#0071E3;--accent-hover:#0077ED;--accent-soft:rgba(0,113,227,.10);--accent-ink:#0062CC;
+  --warm:#C96A1B;--warm-soft:rgba(201,106,27,.11);
+  --green:#1D8348;--green-soft:#EAF7EF;
+  --red:#D94F3D;--red-soft:#FDF0EE;
+  --nav-bg:rgba(251,251,253,.82);
+  --shadow-sm:0 4px 20px rgba(0,0,0,.05);--shadow-lg:0 18px 48px rgba(0,0,0,.14);
+  --svg-bg:#FFFFFF;--svg-surface:#F5F5F7;--svg-ink:#1D1D1F;--svg-muted:#6E6E73;
+  --svg-grid:rgba(0,0,0,.12);--svg-accent:#0071E3;--svg-warm:#C96A1B;--svg-green:#1D8348;--svg-red:#D94F3D;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Hiragino Sans GB","Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C10;--card:#14161D;--card-2:#1B1E27;--card-glass:rgba(20,22,29,.90);
+  --ink:#F5F5F7;--ink-2:#B8BCC6;--muted:#A1A1A6;
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.18);
+  --accent:#2997FF;--accent-hover:#47A6FF;--accent-soft:rgba(41,151,255,.16);--accent-ink:#64D2FF;
+  --warm:#FFB347;--warm-soft:rgba(255,179,71,.15);
+  --green:#30D158;--green-soft:rgba(48,209,88,.15);
+  --red:#FF6961;--red-soft:rgba(255,105,97,.15);
+  --nav-bg:rgba(11,12,16,.80);
+  --shadow-sm:0 8px 28px rgba(0,0,0,.42);--shadow-lg:0 24px 60px rgba(0,0,0,.68);
+  --svg-bg:#14161D;--svg-surface:#1B1E27;--svg-ink:#F5F5F7;--svg-muted:#A1A1A6;
+  --svg-grid:rgba(255,255,255,.14);--svg-accent:#2997FF;--svg-warm:#FFB347;--svg-green:#30D158;--svg-red:#FF6961;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;accent-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;transition:background-color .24s,color .24s}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img,svg{max-width:100%;height:auto}
+:where(a,button,input):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Top Progress & Minimal Frosted Header */
+.ch-progress{position:fixed;top:0;left:0;width:100%;height:2.5px;z-index:120;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){@keyframes ch-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.ch-progress{animation:ch-grow auto linear;animation-timeline:scroll(root block)}}}
+.ch-nav{position:sticky;top:0;z-index:90;height:54px;background:var(--nav-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.ch-nav__in{max-width:740px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ch-brand{display:inline-flex;align-items:center;gap:8px;font-size:.94rem;font-weight:600;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-brand__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.ch-nav__acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ch-pill{min-height:34px;padding:0 13px;border-radius:980px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink-2);font-size:.78rem;font-weight:500;display:inline-flex;align-items:center;gap:5px;transition:border-color .16s,color .16s,background-color .16s;white-space:nowrap}
+.ch-pill:hover{border-color:var(--accent);color:var(--ink)}
+.ch-theme-btn .t-light{display:none}.ch-theme-btn .t-dark{display:inline-flex;align-items:center;gap:5px}
+:root[data-theme="dark"] .ch-theme-btn .t-light{display:inline-flex;align-items:center;gap:5px}
+:root[data-theme="dark"] .ch-theme-btn .t-dark{display:none}
+@media(max-width:440px){.ch-pill{padding:0 10px;font-size:.74rem}.ch-nav__in{padding:0 14px}}
+
+/* Main Reader Container */
+.ch-main{max-width:720px;margin:0 auto;padding:clamp(34px,5.5vw,60px) 20px 88px}
+.ch-print-mast{display:none}
+.ch-header{text-align:center;max-width:680px;margin:0 auto 34px}
+.ch-kicker{margin:0 0 12px;font-size:.8rem;font-weight:600;letter-spacing:.03em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ch-title{margin:0;font-size:clamp(1.78rem,1.28rem + 2vw,2.52rem);font-weight:700;line-height:1.2;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.ch-subtitle{margin:14px 0 0;font-size:clamp(1rem,.95rem + .3vw,1.18rem);line-height:1.56;color:var(--muted);font-weight:400;text-wrap:pretty}
+.ch-meta{margin:18px 0 0;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-variant-numeric:tabular-nums}
+.ch-meta span+span::before{content:"·";margin-right:14px;opacity:.45}
+
+/* 30-Second TL;DR Card */
+.ch-tldr{max-width:680px;margin:0 auto 42px;padding:clamp(20px,3vw,28px);background:var(--card-2);border:1px solid var(--border);border-radius:20px}
+.ch-tldr__kicker{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--accent-ink)}
+.ch-tldr__list{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:9px;font-size:.95rem;line-height:1.78;color:var(--ink)}
+.ch-tldr__list li::marker{color:var(--accent);font-weight:700}
+.ch-tldr__tip{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.ch-tldr__sample{border-bottom:1.5px dashed var(--accent);color:var(--accent-ink);font-weight:500}
+
+/* 680px Golden Single-Column Prose */
+.ch-prose{max-width:680px;margin:0 auto;font-size:16px;line-height:1.88;color:var(--ink);overflow-wrap:break-word;text-wrap:pretty}
+@media(min-width:640px){.ch-prose{font-size:17px}}
+.ch-prose>p{margin:0 0 1.48em}
+.ch-prose h2{margin:2.6em 0 .78em;font-size:clamp(1.32rem,1.12rem + .8vw,1.68rem);font-weight:700;line-height:1.28;letter-spacing:-.024em;color:var(--ink);text-wrap:balance}
+.ch-prose h3{margin:1.95em 0 .56em;font-size:1.12rem;font-weight:600;line-height:1.4;color:var(--ink)}
+.ch-prose strong{font-weight:600;color:var(--ink)}
+.ch-prose code{font-family:var(--mono);font-size:.85em;padding:2px 6px;border-radius:6px;background:var(--card-2);border:1px solid var(--border)}
+.ch-prose pre{margin:1.6em 0;padding:16px 18px;border-radius:14px;background:var(--card-2);border:1px solid var(--border);overflow-x:auto;font-size:.84rem;line-height:1.62}
+.ch-prose pre code{padding:0;border:0;background:none}
+.ch-prose blockquote,.ch-callout{margin:1.9em 0;padding:18px 22px;background:var(--card-2);border:1px solid var(--border);border-radius:16px;font-size:.96em;line-height:1.8;color:var(--ink)}
+.ch-prose blockquote p:last-child,.ch-callout p:last-child{margin-bottom:0}
+.ch-callout__title{margin:0 0 8px;font-size:.94rem;font-weight:700;color:var(--warm)}
+.ch-prose ul,.ch-prose ol{margin:0 0 1.48em;padding-left:1.45em}
+.ch-prose li{margin-bottom:.52em}.ch-prose li::marker{color:var(--accent)}
+.ch-prose hr{border:0;height:1px;background:var(--border);margin:2.5em auto;width:44%}
+.ch-table-wrap{margin:1.9em 0;overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.ch-prose table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.65;text-align:left}
+.ch-prose th,.ch-prose td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.ch-prose th{font-weight:600;background:var(--card-2);white-space:nowrap}
+.ch-prose tr:last-child td{border-bottom:0}
+
+/* Inline Underlined Glossary Term + Floating Anti-Overflow Popover */
+.ch-term{display:inline;padding:0 2px;margin:0 1px;border-bottom:1.5px dashed var(--accent);color:var(--accent-ink);font-weight:500;border-radius:3px;transition:background-color .16s}
+.ch-term:hover,.ch-term[aria-expanded="true"]{background:var(--accent-soft);border-bottom-style:solid}
+.ch-popover{position:fixed;z-index:200;width:min(360px,calc(100vw - 24px));padding:16px 18px;border-radius:18px;background:var(--card-glass);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--border-strong);box-shadow:var(--shadow-lg);color:var(--ink);font-size:.88rem;line-height:1.66}
+.ch-popover[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){@keyframes ch-pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}.ch-popover:not([hidden]){animation:ch-pop .22s cubic-bezier(.22,1,.36,1)}}
+.ch-popover__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ch-popover__tag{font-size:.68rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:980px;margin-right:8px}
+.ch-popover__term{font-size:.96rem;font-weight:700;color:var(--ink)}
+.ch-popover__close{width:30px;height:30px;border-radius:50%;background:var(--card-2);border:1px solid var(--border);color:var(--muted);font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ch-popover__close:hover{color:var(--ink);border-color:var(--border-strong)}
+.ch-popover__metaphor{margin:0 0 6px;font-weight:600;color:var(--ink)}
+.ch-popover__def{margin:0;color:var(--ink-2);font-size:.84rem}
+
+/* Pre-Styled Inline SVG Diagram Frame */
+.ch-diagram{margin:2.3em 0}
+.ch-diagram__head{margin:0 0 10px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.ch-diagram__frame{padding:16px;border-radius:18px;background:var(--svg-bg);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden}
+.ch-diagram__frame svg{display:block;width:100%;height:auto}
+.ch-diagram figcaption{margin:10px 0 0;font-size:.82rem;line-height:1.62;color:var(--muted);text-align:center}
+
+/* Pre-Styled Interactive Micro-Lab Shell & Controls */
+.ch-lab{margin:2.4em auto;max-width:680px;padding:clamp(20px,3vw,28px);background:var(--card);border:1px solid var(--border-strong);border-radius:22px;box-shadow:var(--shadow-sm)}
+.ch-lab__kicker{display:inline-block;padding:3px 10px;border-radius:980px;background:var(--accent-soft);color:var(--accent-ink);font-size:.72rem;font-weight:700;margin-bottom:8px}
+.ch-lab__title{margin:0;font-size:1.18rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.ch-lab__lead{margin:6px 0 18px;font-size:.88rem;line-height:1.62;color:var(--muted)}
+.ch-lab__controls{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.ch-ctrl__top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:2px}
+.ch-ctrl__top label{font-size:.84rem;font-weight:600;color:var(--ink)}
+.ch-val{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+
+/* Native Brand-Consistent Range Slider (separate WebKit / Firefox blocks + fallback) */
+input[type="range"].ch-range{--slider-track-size:6px;--slider-thumb-size:20px;--slider-track-color:var(--border-strong);--slider-fill-color:var(--accent);--slider-thumb-color:var(--accent);--attr-min:0;--attr-max:100;--control-value:50;--slider-progress:calc(progress(var(--control-value),var(--attr-min),var(--attr-max)) * 100%);appearance:none;inline-size:100%;block-size:2.5rem;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+@supports not (opacity:progress(1,0,100)){input[type="range"].ch-range{--slider-progress:calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%)}}
+input[type="range"].ch-range::-webkit-slider-runnable-track{block-size:var(--slider-track-size);border:0;border-radius:999px;background:linear-gradient(to right,var(--slider-fill-color) var(--slider-progress),var(--slider-track-color) var(--slider-progress))}
+input[type="range"].ch-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);margin-block-start:calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);border:2px solid var(--card);border-radius:50%;background:var(--slider-thumb-color);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+input[type="range"].ch-range::-moz-range-track{block-size:var(--slider-track-size);border:0;border-radius:999px;background:var(--slider-track-color)}
+input[type="range"].ch-range::-moz-range-progress{block-size:var(--slider-track-size);border-radius:999px;background:var(--slider-fill-color)}
+input[type="range"].ch-range::-moz-range-thumb{inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);border:2px solid var(--card);border-radius:50%;background:var(--slider-thumb-color);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+
+.ch-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:980px;background:var(--card-2);border:1px solid var(--border);width:fit-content}
+.ch-seg__btn{min-height:36px;padding:6px 14px;border-radius:980px;font-size:.8rem;font-weight:500;color:var(--muted);transition:background-color .16s,color .16s}
+.ch-seg__btn[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.ch-lab__stage{padding:14px;border-radius:16px;background:var(--card-2);border:1px solid var(--border);margin-bottom:14px}
+.ch-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.ch-metrics{grid-template-columns:1fr}}
+.ch-metric{padding:12px 14px;border-radius:14px;background:var(--card-2);border:1px solid var(--border)}
+.ch-metric span{display:block;font-size:.74rem;color:var(--muted)}
+.ch-metric strong{display:block;margin-top:3px;font-size:.94rem;font-family:var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.ch-metric strong.is-accent{color:var(--accent-ink)}.ch-metric strong.is-warm{color:var(--warm)}.ch-metric strong.is-green{color:var(--green)}.ch-metric strong.is-red{color:var(--red)}
+.ch-bar-row{display:grid;grid-template-columns:56px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:.82rem;color:var(--ink-2);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.ch-bar-row:last-child{margin-bottom:0}
+.ch-bar-row strong{text-align:right;font-family:var(--mono);font-size:.8rem;color:var(--ink)}
+.ch-track{height:10px;border-radius:999px;background:var(--card);border:1px solid var(--border);overflow:hidden}
+.ch-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .24s cubic-bezier(.22,1,.36,1)}
+.ch-fill--warm{background:var(--warm)}.ch-fill--green{background:var(--green)}.ch-fill--red{background:var(--red)}
+.ch-lab-print-note{display:none;margin:10px 0 0;font-size:.84rem;color:var(--ink-2)}
+
+/* Modules: Auto Quiz (Before References!) + Verified Sources */
+.ch-sec{max-width:680px;margin:52px auto 0;padding-top:34px;border-top:1px solid var(--border)}
+.ch-sec__kicker{margin:0 0 6px;font-size:.76rem;font-weight:700;letter-spacing:.03em;color:var(--accent-ink)}
+.ch-sec__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ch-sec__title{margin:0 0 8px;font-size:1.38rem;font-weight:700;letter-spacing:-.024em;color:var(--ink)}
+.ch-sec__desc{margin:0 0 22px;font-size:.88rem;line-height:1.62;color:var(--muted)}
+.ch-quiz-status{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ch-q{margin-bottom:16px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.ch-q__title{margin:0 0 14px;font-size:.96rem;font-weight:600;line-height:1.65;color:var(--ink)}
+.ch-q__num{font-family:var(--mono);color:var(--accent-ink);margin-right:8px}
+.ch-q__opts{display:flex;flex-direction:column;gap:8px}
+.ch-opt{width:100%;min-height:46px;padding:10px 16px;text-align:left;border-radius:12px;border:1px solid var(--border-strong);background:var(--card-2);font-size:.9rem;line-height:1.55;color:var(--ink);display:flex;align-items:baseline;gap:10px;transition:border-color .15s,background-color .15s}
+.ch-opt:hover:not([aria-disabled="true"]){border-color:var(--accent);background:var(--accent-soft)}
+.ch-opt[aria-disabled="true"]{cursor:default}
+.ch-opt__key{flex-shrink:0;width:18px;font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--muted)}
+.ch-opt.is-correct{border-color:var(--green);background:var(--green-soft)}.ch-opt.is-correct .ch-opt__key{color:var(--green)}
+.ch-opt.is-wrong{border-color:var(--red);background:var(--red-soft)}.ch-opt.is-wrong .ch-opt__key{color:var(--red)}
+.ch-opt.is-dimmed{opacity:.52}
+.ch-explain{margin-top:12px;padding:13px 16px;border-radius:12px;background:var(--card-2);border:1px solid var(--border-strong);font-size:.88rem;line-height:1.7;color:var(--ink)}
+.ch-explain.is-wrong{border-color:var(--red)}
+.ch-explain[hidden],.ch-summary[hidden]{display:none}
+.ch-summary{margin-top:20px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
+.ch-summary__score{margin:0 0 6px;font-size:1.1rem;font-weight:700;color:var(--ink)}
+.ch-summary__note{margin:0 0 16px;font-size:.9rem;line-height:1.68;color:var(--muted)}
+.ch-fb-preview{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);font-family:var(--mono);font-size:.8rem;line-height:1.65;color:var(--ink);word-break:break-word}
+.ch-summary__acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-btn-primary{min-height:44px;padding:0 20px;border-radius:980px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;transition:background-color .16s,transform .14s}
+.ch-btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.ch-btn-primary.is-copied{background:var(--green)}
+.ch-btn-ghost{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid var(--border-strong);background:var(--card-2);color:var(--ink-2);font-size:.86rem;font-weight:500}
+.ch-btn-ghost:hover{border-color:var(--accent);color:var(--ink)}
+.ch-fb-hint{margin:10px 0 0;font-size:.76rem;color:var(--muted)}
+
+/* Verified References */
+.ch-refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ch-ref{display:grid;grid-template-columns:1fr;gap:6px 14px;padding:15px 18px;border-radius:16px;background:var(--card);border:1px solid var(--border);color:inherit;transition:border-color .16s,transform .16s}
+@media(min-width:560px){.ch-ref{grid-template-columns:66px minmax(0,1fr);align-items:start}}
+.ch-ref:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none}
+.ch-tier{display:inline-flex;align-items:center;justify-content:center;width:fit-content;padding:3px 10px;border-radius:980px;font-size:.72rem;font-weight:600;background:var(--accent-soft);color:var(--accent-ink)}
+.ch-tier--deep{background:var(--warm-soft);color:var(--warm)}
+.ch-tier--paper{background:var(--green-soft);color:var(--green)}
+.ch-ref__title{margin:0;font-size:.94rem;font-weight:600;line-height:1.45;color:var(--ink)}
+.ch-ref:hover .ch-ref__title{color:var(--accent-ink)}
+.ch-ref__meta{margin:3px 0 0;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.ch-ref__desc{margin:5px 0 0;font-size:.84rem;line-height:1.6;color:var(--ink-2)}
+
+.ch-print-glossary{display:none}
+.ch-foot{max-width:720px;margin:0 auto;padding:22px 20px 44px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* A4 Paper Morning Newspaper Print Layout */
+@media print{
+  @page{size:A4;margin:16mm 15mm 18mm}
+  :root,:root[data-theme="dark"]{--bg:#FFF;--card:#FFF;--card-2:#F7F7F7;--ink:#111;--ink-2:#333;--muted:#555;--border:#CCC;--border-strong:#999;--accent:#111;--accent-ink:#111;--warm:#111;--green:#111;--red:#111;--svg-bg:#FFF;--svg-surface:#F5F5F5;--svg-ink:#111;--svg-muted:#444;--svg-grid:#BBB;--svg-accent:#111;--svg-warm:#333;--svg-green:#111;--svg-red:#111}
+  body{background:#FFF!important;color:#111!important;font-size:10.5pt;line-height:1.66}
+  .ch-nav,.ch-progress,.ch-popover,.ch-tldr__tip,.ch-lab__controls,.ch-summary,.ch-foot{display:none!important}
+  .ch-main{max-width:100%;padding:0}
+  .ch-print-mast{display:flex!important;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:18px;border-bottom:2px solid #111;font-size:9pt;letter-spacing:.04em}
+  .ch-header{text-align:left;max-width:100%;margin-bottom:18px}
+  .ch-meta{justify-content:flex-start}
+  .ch-tldr,.ch-diagram,.ch-lab,.ch-q,.ch-callout,.ch-ref{background:#FFF!important;border:1px solid #BBB!important;box-shadow:none!important;break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .ch-term{border-bottom:0;color:#111;font-weight:600}
+  .ch-lab-print-note{display:block!important}
+  .ch-print-glossary{display:block!important;margin-top:24px;padding-top:14px;border-top:1px solid #999;break-inside:avoid}
+  .ch-print-glossary h2{font-size:12pt;margin:0 0 10px}
+  .ch-print-glossary dl{margin:0;display:grid;gap:6px}
+  .ch-print-glossary dt{font-weight:700;font-size:9.5pt}
+  .ch-print-glossary dd{margin:2px 0 6px;font-size:9pt;color:#333}
+}
+</style>
+</head>
+<body>
+<div class="ch-progress" aria-hidden="true"></div>
+<header class="ch-nav">
+  <div class="ch-nav__in">
+    <span class="ch-brand"><span class="ch-brand__dot" aria-hidden="true"></span><span>{{EDITION_NAME}}</span></span>
+    <div class="ch-nav__acts">
+      <button type="button" class="ch-pill" data-ch-print>打印早报</button>
+      <button type="button" class="ch-pill ch-theme-btn" data-ch-theme aria-label="切换浅色或深色主题">
+        <span class="t-light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>浅色</span>
+        <span class="t-dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>深色</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="ch-main">
+  <article data-ch-article-title="{{TITLE}}">
+    <div class="ch-print-mast" aria-hidden="true">
+      <strong>{{EDITION_NAME}} · A4 纸质早报</strong>
+      <span>{{ISSUE_BADGE}} · {{CATEGORY}} · {{DATE}}</span>
+    </div>
+
+    <header class="ch-header">
+      <p class="ch-kicker">{{ISSUE_BADGE}} · {{CATEGORY}}</p>
+      <h1 class="ch-title">{{TITLE}}</h1>
+      <p class="ch-subtitle">{{SUBTITLE}}</p>
+      <div class="ch-meta">
+        <span>{{DATE}}</span>
+        <span>{{READING_TIME}}</span>
+      </div>
+    </header>
+
+    <section class="ch-tldr" aria-labelledby="ch-tldr-h">
+      <h2 class="ch-tldr__kicker" id="ch-tldr-h">30 秒核心结论</h2>
+      <ol class="ch-tldr__list">{{TLDR_ITEMS}}</ol>
+      <p class="ch-tldr__tip">阅读提示：正文中带 <span class="ch-tldr__sample">虚线下划线</span> 的概念词均可轻点展开生活大白话解释。</p>
+    </section>
+
+    <div class="ch-prose">{{BODY_HTML}}</div>
+
+    {{MICROLAB_HTML}}
+
+    <section class="ch-sec" id="ch-quiz-section" aria-labelledby="ch-quiz-h">
+      <p class="ch-sec__kicker">随堂三题</p>
+      <div class="ch-sec__head">
+        <h2 class="ch-sec__title" id="ch-quiz-h">检验直觉</h2>
+        <span class="ch-quiz-status" id="ch-quiz-status">已完成 0 / 3</span>
+      </div>
+      <p class="ch-sec__desc">趁热用 1 分钟答完三道情境题，答完即可一键复制结构化反馈，发回给你的 AI 校准明早难度。</p>
+      <div id="ch-quiz-root"></div>
+      <div class="ch-summary" id="ch-quiz-summary" hidden>
+        <p class="ch-summary__score" id="ch-quiz-score"></p>
+        <p class="ch-summary__note" id="ch-quiz-note"></p>
+        <p class="ch-fb-preview" id="ch-fb-preview"></p>
+        <div class="ch-summary__acts">
+          <button type="button" class="ch-btn-primary" id="ch-copy-fb">复制今日学习反馈</button>
+          <button type="button" class="ch-btn-ghost" id="ch-reset-quiz">重新作答</button>
+        </div>
+        <p class="ch-fb-hint">粘贴发给你的 AI 助手，即可写入学习记录并动态校准明早难度。</p>
+      </div>
+    </section>
+
+    <section class="ch-sec" id="ch-refs-section" aria-labelledby="ch-refs-h">
+      <p class="ch-sec__kicker">延伸与溯源</p>
+      <h2 class="ch-sec__title" id="ch-refs-h">核实参考来源</h2>
+      <p class="ch-sec__desc">全部外部链接均经核实，按阅读门槛标注「入门 / 进阶 / 原论文」。</p>
+      <ul class="ch-refs">{{REFERENCES_HTML}}</ul>
+    </section>
+
+    <section class="ch-print-glossary" id="ch-print-glossary" aria-label="核心词条附注"></section>
+  </article>
+</main>
+
+<footer class="ch-foot">
+  <span>{{EDITION_NAME}} · {{ISSUE_BADGE}}</span>
+  <span>隐私不出本机 · 每天向前拓展半步</span>
+</footer>
+
+<aside class="ch-popover" id="ch-popover" role="region" aria-label="词条大白话释义" hidden>
+  <div class="ch-popover__top">
+    <div><span class="ch-popover__tag">大白话词条</span><span class="ch-popover__term" id="ch-pop-term"></span></div>
+    <button type="button" class="ch-popover__close" id="ch-pop-close" aria-label="关闭词条解释">×</button>
+  </div>
+  <p class="ch-popover__metaphor" id="ch-pop-metaphor"></p>
+  <p class="ch-popover__def" id="ch-pop-def"></p>
+</aside>
+<div class="sr-only" aria-live="polite" id="ch-live"></div>
+
+<script type="application/json" id="ch-quiz-data">{{QUIZ_JSON}}</script>
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var live = document.getElementById("ch-live");
+  function announce(msg){ if(!live) return; live.textContent=""; requestAnimationFrame(function(){ live.textContent=msg; }); }
+
+  /* 1. Theme Toggle + Print */
+  document.querySelectorAll("[data-ch-theme]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("ch-theme", next); } catch(e){}
+      announce(next === "dark" ? "已切换深色模式" : "已切换浅色模式");
+    });
+  });
+  document.querySelectorAll("[data-ch-print]").forEach(function(btn){
+    btn.addEventListener("click", function(){ window.print(); });
+  });
+
+  /* 2. Reading Progress Fallback */
+  var bar = document.querySelector(".ch-progress");
+  if (bar && (!window.CSS || !CSS.supports("animation-timeline", "scroll()"))) {
+    var onScroll = function(){
+      var max = root.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ")";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* 3. Shared Range Slider Sync Helper for Micro-Labs */
+  function syncRange(el, label){
+    if(!el) return;
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+    if (label) el.setAttribute("aria-valuetext", label);
+  }
+  document.querySelectorAll("input[type='range'].ch-range").forEach(function(el){
+    syncRange(el);
+    el.addEventListener("input", function(){ syncRange(el); });
+  });
+  window.CH = { syncRange: syncRange, announce: announce };
+
+  /* 4. Inline Underlined Glossary Floating Popover (Zero Layout Shift + Viewport Clamping + Print Appendix) */
+  var pop = document.getElementById("ch-popover");
+  var popTerm = document.getElementById("ch-pop-term");
+  var popMeta = document.getElementById("ch-pop-metaphor");
+  var popDef = document.getElementById("ch-pop-def");
+  var popClose = document.getElementById("ch-pop-close");
+  var activeTermBtn = null;
+  var openScrollY = 0;
+
+  function closePop(restoreFocus){
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    if (activeTermBtn) {
+      activeTermBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) activeTermBtn.focus();
+      activeTermBtn = null;
+    }
+  }
+  function positionPop(btn){
+    var r = btn.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(360, vw - 24);
+    pop.style.width = w + "px";
+    var left = Math.max(12, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2));
+    var h = pop.offsetHeight || 168;
+    var belowTop = r.bottom + 10;
+    var top = (belowTop + h + 12 <= vh) ? belowTop : Math.max(64, r.top - h - 10);
+    pop.style.left = Math.round(left) + "px";
+    pop.style.top = Math.round(top) + "px";
+  }
+  var terms = Array.from(document.querySelectorAll(".ch-term"));
+  terms.forEach(function(btn){
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      if (activeTermBtn === btn && !pop.hidden) { closePop(false); return; }
+      if (activeTermBtn) activeTermBtn.setAttribute("aria-expanded", "false");
+      activeTermBtn = btn;
+      openScrollY = window.scrollY;
+      var t = btn.getAttribute("data-term") || btn.textContent.trim();
+      var m = btn.getAttribute("data-metaphor") || "";
+      var d = btn.getAttribute("data-def") || "";
+      popTerm.textContent = t;
+      popMeta.textContent = m;
+      popMeta.hidden = !m;
+      popDef.textContent = d;
+      popDef.hidden = !d;
+      pop.hidden = false;
+      positionPop(btn);
+      btn.setAttribute("aria-expanded", "true");
+      announce("已展开词条 " + t);
+    });
+  });
+  if (popClose) popClose.addEventListener("click", function(){ closePop(true); });
+  document.addEventListener("click", function(ev){ if (pop && !pop.hidden && !pop.contains(ev.target)) closePop(false); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closePop(true); });
+  window.addEventListener("resize", function(){ if (activeTermBtn && !pop.hidden) positionPop(activeTermBtn); }, { passive: true });
+  window.addEventListener("scroll", function(){ if (activeTermBtn && !pop.hidden && Math.abs(window.scrollY - openScrollY) > 160) closePop(false); }, { passive: true });
+
+  /* Build Print-Only Glossary Appendix */
+  var printGloss = document.getElementById("ch-print-glossary");
+  if (printGloss && terms.length) {
+    var seen = new Set();
+    var dl = document.createElement("dl");
+    terms.forEach(function(btn){
+      var t = btn.getAttribute("data-term") || btn.textContent.trim();
+      if (seen.has(t)) return;
+      seen.add(t);
+      var dt = document.createElement("dt"); dt.textContent = t;
+      var dd = document.createElement("dd");
+      dd.textContent = [btn.getAttribute("data-metaphor") || "", btn.getAttribute("data-def") || ""].filter(Boolean).join(" ");
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    var h = document.createElement("h2"); h.textContent = "核心词条附注";
+    printGloss.appendChild(h); printGloss.appendChild(dl);
+  }
+
+  /* 5. JSON-Driven 3-Question Self-Check + Copyable Feedback Loop */
+  var quizDataEl = document.getElementById("ch-quiz-data");
+  var quizRoot = document.getElementById("ch-quiz-root");
+  var quizStatus = document.getElementById("ch-quiz-status");
+  var quizSummary = document.getElementById("ch-quiz-summary");
+  var quizScoreEl = document.getElementById("ch-quiz-score");
+  var quizNoteEl = document.getElementById("ch-quiz-note");
+  var fbPreview = document.getElementById("ch-fb-preview");
+  var copyFbBtn = document.getElementById("ch-copy-fb");
+  var resetBtn = document.getElementById("ch-reset-quiz");
+  var artTitle = (document.querySelector("[data-ch-article-title]") || {}).dataset ? document.querySelector("[data-ch-article-title]").dataset.chArticleTitle : document.title;
+
+  var quizItems = [];
+  try { quizItems = JSON.parse((quizDataEl && quizDataEl.textContent || "[]").trim()); } catch(e){ quizItems = []; }
+  var letters = ["A","B","C","D","E"];
+  var answered = 0, correct = 0, copyTimer = 0;
+
+  function buildFeedback(){
+    var n = quizItems.length;
+    if (correct === n) return "【认知边界学习反馈】《" + artTitle + "》随堂自测 " + correct + "/" + n + "，已掌握核心原理；明早可继续升阶或拓展跨学科方向。";
+    if (correct >= n - 1) return "【认知边界学习反馈】《" + artTitle + "》随堂自测 " + correct + "/" + n + "，核心直觉已通；明早可保持当前最近发展区节奏继续延伸。";
+    return "【认知边界学习反馈】《" + artTitle + "》随堂自测 " + correct + "/" + n + "，部分反直觉机制还需消化；建议明早放慢步幅并增加生活类比。";
+  }
+
+  function renderQuiz(){
+    if (!quizRoot || !quizItems.length) return;
+    answered = 0; correct = 0;
+    quizRoot.innerHTML = "";
+    if (quizSummary) quizSummary.hidden = true;
+    if (quizStatus) quizStatus.textContent = "已完成 0 / " + quizItems.length;
+
+    quizItems.forEach(function(item, qIdx){
+      var box = document.createElement("div"); box.className = "ch-q";
+      var qt = document.createElement("p"); qt.className = "ch-q__title";
+      var num = document.createElement("span"); num.className = "ch-q__num"; num.textContent = String(qIdx + 1).padStart(2, "0") + ".";
+      qt.appendChild(num); qt.appendChild(document.createTextNode(item.question));
+      box.appendChild(qt);
+
+      var optsWrap = document.createElement("div"); optsWrap.className = "ch-q__opts";
+      var explain = document.createElement("div"); explain.className = "ch-explain"; explain.hidden = true;
+      var buttons = [];
+
+      (item.options || []).forEach(function(optText, oIdx){
+        var b = document.createElement("button"); b.type = "button"; b.className = "ch-opt";
+        var k = document.createElement("span"); k.className = "ch-opt__key"; k.textContent = (letters[oIdx] || (oIdx + 1)) + ".";
+        var txt = document.createElement("span"); txt.textContent = optText;
+        b.appendChild(k); b.appendChild(txt);
+        b.addEventListener("click", function(){
+          if (box.dataset.locked === "true") return;
+          box.dataset.locked = "true";
+          answered += 1;
+          var ok = oIdx === Number(item.answerIndex);
+          if (ok) correct += 1;
+          buttons.forEach(function(btn, i){
+            btn.setAttribute("aria-disabled", "true");
+            if (i === Number(item.answerIndex)) btn.classList.add("is-correct");
+            else if (i === oIdx && !ok) btn.classList.add("is-wrong");
+            else btn.classList.add("is-dimmed");
+          });
+          explain.innerHTML = "";
+          var pref = document.createElement("strong");
+          pref.textContent = ok ? "回答正确 — " : "参考解析（正解已标绿）— ";
+          explain.appendChild(pref);
+          explain.appendChild(document.createTextNode(item.explanation || ""));
+          explain.classList.toggle("is-wrong", !ok);
+          explain.hidden = false;
+          if (quizStatus) quizStatus.textContent = "已完成 " + answered + " / " + quizItems.length;
+          if (answered === quizItems.length && quizSummary) {
+            var notes = [
+              "反直觉恰恰是新认知落脚的地方，回看上方图解与微实验很快就能串通。",
+              "已经摸到门道了，避开了大多数读者最容易踩中的直觉误区。",
+              "判断很敏锐，对这套底层模型的直觉已经非常扎实。",
+              "全部答对！今天这半步认知边界已经稳稳收进你的思维工具箱。"
+            ];
+            quizScoreEl.textContent = "自测完成 · 答对 " + correct + " / " + quizItems.length + " 题";
+            quizNoteEl.textContent = notes[Math.min(correct, notes.length - 1)];
+            fbPreview.textContent = buildFeedback();
+            quizSummary.hidden = false;
+          }
+          announce(ok ? "回答正确" : "已显示解析");
+        });
+        buttons.push(b);
+        optsWrap.appendChild(b);
+      });
+      box.appendChild(optsWrap);
+      box.appendChild(explain);
+      quizRoot.appendChild(box);
+    });
+  }
+
+  if (copyFbBtn) {
+    copyFbBtn.addEventListener("click", async function(){
+      var text = fbPreview ? fbPreview.textContent.trim() : buildFeedback();
+      var ok = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch(e){}
+      }
+      if (!ok) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch(e){}
+        ta.remove();
+      }
+      copyFbBtn.textContent = ok ? "已复制反馈 ✓" : "已选中反馈";
+      if (ok) copyFbBtn.classList.add("is-copied");
+      else if (fbPreview && window.getSelection && document.createRange) {
+        var r = document.createRange(); r.selectNodeContents(fbPreview);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        copyFbBtn.textContent = "复制今日学习反馈";
+        copyFbBtn.classList.remove("is-copied");
+      }, 2400);
+    });
+  }
+  if (resetBtn) resetBtn.addEventListener("click", renderQuiz);
+  renderQuiz();
+})();
+</script>
+<script>
+{{MICROLAB_JS}}
+</script>
+</body>
+</html>

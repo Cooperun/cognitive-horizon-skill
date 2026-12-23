@@ -83,40 +83,53 @@ Select **one** fresh topic per issue:
 
 ---
 
-## Local Reader UI & Inline Glossary Spec（基础清爽单篇阅读版式与术语划线交互规范）
+## Local Reader UI & Inline Glossary Spec（强制使用内嵌高颜值模板）
 
-When generating `index.html` for a local single-issue morning brief, follow these concrete rules so every issue looks clean, readable, and rock-solid out of the box:
+**MANDATORY RULE — NEVER hand-write ad-hoc page CSS, glossary popover JS, or quiz JS from scratch!**
 
-### 1. Inline Underlined Glossary（术语划线解释交互）
-- **Subtle Inline Marking**: Pick **5–8 core or unfamiliar terms** in the article body and render each as an accessible `<button type="button" class="glossary-term">` styled with a gentle dashed underline (`border-bottom: 1.5px dashed`) so it never competes visually with body copy.
-- **Zero-Disruption Popover / Inline Card**: On click or keyboard activation (`Enter` / `Space`), smoothly expand a compact plain-language annotation card right below the paragraph (or floating popover) containing:
-  1. Term name (plus optional English original);
-  2. **1-sentence everyday analogy** (生活大白话类比);
-  3. **1-sentence core principle** (核心原理直觉);
-  4. Dismissible via close button, clicking outside, or pressing `Esc` — **never** navigate away and avoid jarring layout shifts.
-- **Print Appendix**: Under `@media print`, automatically remove interactive chrome and consolidate all defined terms into a clean **"核心词条附注" (Key Terms Appendix)** section at the end of the article so the printed morning brief reads completely on paper.
+When generating `index.html` for a local single-issue morning brief, **read `./templates/article.template.html`** from this skill directory and fill its exact placeholder slots below. Only when a cloud-only conversational agent cannot read local template files may it fall back to outputting clean structured Markdown / minimal single-file HTML following the same typography and palette rules.
 
-### 2. Clean Minimal Single-Issue Reader（基础清爽单篇阅读版式）
-- **Golden Single-Column Typography**:
-  - Center prose inside `max-width: 680px` with generous horizontal padding and breathing whitespace;
-  - Comfortable body size `16px–17px` and relaxed `line-height: 1.85`;
-  - Zero external webfont requests — use the clean native system font stack: `-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif`.
-- **Restrained Light / Dark Dual Theme**:
-  - Drive every surface, text color, border, diagram, and micro-lab with semantic CSS custom properties:
-    - **Light**: warm paper-clean canvas (`#FFFFFF` / `#F7F7F5`) + deep ink (`#1D1D1F`);
-    - **Dark**: calm charcoal canvas (`#121214`) + soft ivory ink (`#E5E5EA`);
-  - Provide a 1-click theme toggle persisted to `localStorage` and guarantee **WCAG AA** contrast across both modes.
-- **Clean Component Hierarchy (Top to Bottom)**:
-  1. Slim top reading progress bar;
-  2. Minimal top-right controls: Light/Dark theme toggle + **"打印早报" (`window.print()`)** button;
-  3. **30-second TL;DR summary card** right below the title/subtitle;
-  4. Story prose with dual-theme adaptive **inline SVG diagrams + captions** and one clean, rounded **interactive micro-lab container**;
-  5. **3-question self-check quiz + 1-click "Copy Today's Learning Feedback"** placed **before** the **"延伸阅读与参考来源" (Further Reading & Verified References)** section so readers test intuition while it is freshest.
-- **Mobile & Standalone Baseline**:
-  - **Zero horizontal overflow at `390px`** mobile width;
-  - Interactive touch targets `>= 44px` height;
-  - **Single self-contained HTML file** with inline CSS/JS/SVG and **zero external CDN dependencies**.
+### 1. Required Template Slots (`templates/article.template.html`)
+Fill every `{{PLACEHOLDER}}` cleanly (zero unreplaced `{{...}}` tokens in the final output):
+- Header & meta: `{{EDITION_NAME}}`, `{{ISSUE_BADGE}}` (e.g. `ISSUE #001`), `{{CATEGORY}}`, `{{DATE}}`, `{{READING_TIME}}`, `{{TITLE}}`, `{{SUBTITLE}}`
+- 30-second summary: `{{TLDR_ITEMS}}` (3 crisp `<li>...</li>` bullets)
+- Main 680px prose: `{{BODY_HTML}}` (clean semantic `<h2>`, `<h3>`, `<p>`, `<blockquote>`, `.ch-callout`, `.ch-table-wrap > table`, inline `.ch-term` buttons, and `.ch-diagram` SVGs)
+- Interactive micro-lab: `{{MICROLAB_HTML}}` + concise business logic `{{MICROLAB_JS}}`
+- 3-question quiz: `{{QUIZ_JSON}}` (pure JSON array inside `<script type="application/json" id="ch-quiz-data">`)
+- Verified references: `{{REFERENCES_HTML}}` (`<li><a class="ch-ref" ...>...</a></li>` items with `.ch-tier`, `.ch-tier--deep`, or `.ch-tier--paper` badges)
 
-### 3. Scope Boundary（边界声明）
-This spec focuses exclusively on delivering a clean, dependable, zero-dependency single-issue local reader — intentionally lightweight without complex multi-page site frameworks or heavy animation engines.
+### 2. Inline Underlined Glossary（术语划线批注写法）
+Pick **5–8 core or unfamiliar terms** in `{{BODY_HTML}}` and wrap each using the template's pre-wired button markup (styled with `border-bottom: 1.5px dashed`):
+
+```html
+<button type="button" class="ch-term" data-term="词条名" data-metaphor="一句生活大白话类比" data-def="一句核心原理定义">词条名</button>
+```
+
+The template's built-in JS automatically opens a viewport-clamped floating popover on click/keyboard activation (zero layout shift, `Esc` & outside-click dismiss) and builds a clean **"核心词条附注"** appendix at the end when printed under `@media print`.
+
+### 3. Dual-Theme Inline SVG Diagrams（`.ch-diagram`）
+Wrap each hand-crafted inline SVG inside `.ch-diagram` and reference the template's semantic CSS variables (`var(--svg-bg)`, `var(--svg-surface)`, `var(--svg-ink)`, `var(--svg-muted)`, `var(--svg-grid)`, `var(--svg-accent)`, `var(--svg-warm)`, `var(--svg-green)`, `var(--svg-red)`) so every diagram renders crisply in both Light (`#FBFBFD` / `#1D1D1F`) and Dark (`#0B0C10` / `#F5F5F7`) modes without hardcoded dark-only or light-only colors.
+
+### 4. Pre-Styled Micro-Lab Shell（`.ch-lab`）
+Build `{{MICROLAB_HTML}}` with `<section class="ch-lab">` reusing the template's ready-made controls: `input[type="range"].ch-range` (call `window.CH.syncRange(el, text)` on input), `.ch-seg` / `.ch-seg__btn`, `.ch-lab__stage`, `.ch-bar-row`, `.ch-metrics` / `.ch-metric`, and a `.ch-lab-print-note` static takeaway for A4 paper printing.
+
+### 5. JSON-Driven 3-Question Quiz（`#ch-quiz-data`）
+Never rewrite quiz HTML or scoring JS! Populate `{{QUIZ_JSON}}` with a valid JSON array of 3 objects:
+
+```json
+[
+  {
+    "question": "具体情境选择题题干",
+    "options": ["选项 A", "选项 B", "选项 C", "选项 D"],
+    "answerIndex": 1,
+    "explanation": "选完即现的通俗原理解析"
+  }
+]
+```
+
+The template automatically renders all 3 cards (`>= 44px` touch targets, `390px` zero horizontal overflow), highlights right/wrong answers, and unlocks the 1-click **"复制今日学习反馈"** button upon completing all 3 questions.
+
+### 6. Built-In Design Baseline & Scope Boundary
+- Golden single-column `max-width: 680px`, `line-height: 1.85`–`1.88`, `16px–17px` native system font stack, semantic Light/Dark toggle persisted to `localStorage` with **WCAG AA** contrast, `390px` zero overflow, `>= 44px` controls, A4 `@media print` newspaper layout, and **zero external CDN dependencies**.
+- Scope boundary: this template is dedicated exclusively to crisp, zero-dependency single-issue local morning briefs without heavy multi-page frameworks.
 

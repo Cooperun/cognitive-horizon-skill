@@ -37,12 +37,12 @@
 **不需要 `git clone`，也不需要手改任何 JSON！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor**，或国内主流智能体（如 **Trae / WorkBuddy / 豆包工作 / OpenClaw / Qoder / Kimi** 等任何支持 `SKILL.md` 或记忆体系的 AI 助手）：
 
 ```text
-请帮我安装并启用开源仓库 https://github.com/Cooperun/cognitive-horizon-skill 里的 SKILL.md（认知边界每日早报）。
+请帮我下载并启用开源仓库 https://github.com/Cooperun/cognitive-horizon-skill（包含 SKILL.md 与内置单篇早报模板 templates/article.template.html）。
 
 安装完成后，请直接进入首次交互式初始化，不要让我手动复制或编辑任何 JSON 文件：
 1. 先用简短的一句话向我确认：是否允许你以只读方式自动扫描我近期的本地 AI 会话主题（以及可选的工作区 README / 笔记标题），并严格遵守隐私黑名单（绝不读取 .env、密钥、~/.ssh、密码或我排除的私密目录）；
 2. 顺便问我有没有「想学但完全不知从何入手」的零基础新领域，以及习惯每天几点看（默认早 09:00）；
-3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏、帮我生成本地持久化配置 profile.json，按「70% 主线深化 + 30% 跨界偶遇」立刻生成第 1 期本地图文早报（含 1 个原生交互微实验、3 题随堂自测、学习反馈复制和 A4 早报打印版），并在完成后问我是否需要配置每天早 9 点自动运行。
+3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏、帮我生成本地持久化配置 profile.json，严格使用仓库内置的 templates/article.template.html 模板按「70% 主线深化 + 30% 跨界偶遇」立刻生成第 1 期本地图文早报（含术语划词弹窗、1 个原生交互微实验、3 题随堂自测、学习反馈复制和 A4 早报打印版），并在完成后问我是否需要配置每天早 9 点自动运行。
 ```
 
 ---
@@ -71,7 +71,7 @@
 - **行间虚线词条**：轻点陌生术语即刻弹出大白话比喻卡片，不跳页、不打断阅读心流；
 - **可亲手把玩**：内嵌 1 个原生交互微实验（滑块/开关直观看穿反直觉机制）；
 - **读完验真懂**：文末附 3 道情境选择题与可一键复制的学习反馈，贴回给 AI 自动调难；
-- **开箱清爽排版**：内置 680px 黄金单栏呼吸排版、日/夜双主题切换与 A4 纸质早报打印规范；
+- **内置杂志级单篇模板（告别丑网页）**：仓库直接内嵌零外部依赖的 [`templates/article.template.html`](./templates/article.template.html)，自带 680px 呼吸排版、日/夜双主题、视口防溢出划词弹层、苹果风交互实验控件、JSON 自动驱动的 3 题随堂小测与 A4 早报打印，AI 只需填内容槽位，彻底告别不同 AI 临场手写丑 CSS；
 - **100% 隐私不出本机**：只读扫描授权的近期会话标题与摘要，在本地脱敏为抽象概念，绝不上传原文、源码或密钥。
 
 ---
@@ -101,7 +101,7 @@
 <summary>进阶参考：手动安装与配置格式说明（常规用户无需操作）</summary>
 
 本仓库遵循通用 `SKILL.md` 规范。如果你更习惯手动安装：
-- **本地 CLI / IDE 智能体**（Claude Code / Codex / Cursor / Trae / OpenClaw / Qoder 等）：克隆仓库后，将 `SKILL.md` 放入对应工具的 Skills 目录（例如 `~/.claude/skills/cognitive-horizon/SKILL.md`、`~/.codex/skills/cognitive-horizon/SKILL.md`、`.cursor/skills/cognitive-horizon/SKILL.md` 或各工具工作区技能目录）；
+- **本地 CLI / IDE 智能体**（Claude Code / Codex / Cursor / Trae / OpenClaw / Qoder 等）：克隆整个仓库后，将 `SKILL.md` 与 `templates/article.template.html` 一起放入对应工具的 Skills 目录（例如 `~/.claude/skills/cognitive-horizon/`、`~/.codex/skills/cognitive-horizon/`、`.cursor/skills/cognitive-horizon/` 或各工具工作区技能目录）；
 - **桌面/对话型国内智能体**（WorkBuddy / 豆包工作 / Kimi 等）：若支持导入技能文件直接导入 `SKILL.md`，或将其粘贴至自定义指令 / 个人知识库即可生效。
 
 ```bash
