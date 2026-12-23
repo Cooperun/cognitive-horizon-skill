@@ -6,6 +6,29 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-read.byronkit.com-0071E3)](https://read.byronkit.com)
+[![Compatible](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Orca-1D1D1F)](#支持的本地-ai-工具)
+
+<p align="center">
+  <a href="https://read.byronkit.com">
+    <img src="./docs/images/hero-dark.png" alt="认知边界 · 旗舰暗黑首屏预览" width="100%">
+  </a>
+  <br>
+  <em>旗舰示范站实景预览 — 体验全部 5 期跨学科长文与原生交互微实验：<a href="https://read.byronkit.com">read.byronkit.com</a></em>
+</p>
+
+---
+
+## 效果预览 · Live Showcase
+
+| 苹果浅色画廊 · 5 期跨学科示范刊物 | 最近发展区（ZPD）· 150 粒子认知演进 |
+| :---: | :---: |
+| [![浅色期刊画廊](./docs/images/archive-light.png)](https://read.byronkit.com/#archive) | [![最近发展区粒子演进](./docs/images/scrolly-zpd-dark.png)](https://read.byronkit.com/#story) |
+| **直达样刊**：打开即见 5 期跨学科图文长文与分类筛选 | **70/30 配比**：从舒适区向最近发展区每天稳步拓展半步 |
+
+| 互动微实验 · 克隆体操控实时模拟器（暗色） | 互动微实验 · Roofline 算力墙与带宽墙（浅色） |
+| :---: | :---: |
+| [![克隆体操控模拟器](./docs/images/microlab-clone-dark.png)](https://read.byronkit.com/articles/2026-12-23-why-rankings-lie/) | [![Roofline 屋顶图滑块](./docs/images/microlab-roofline-light.png)](https://read.byronkit.com/articles/2026-12-20-roofline-and-llm-speed-wall/) |
+| 亲手拖动剪刀克隆体数量，直观验证 Nash Averaging 克隆不变性 | 拖动 Batch Size 看工作点从红色显存带宽斜坡爬上蓝色算力屋顶 |
 
 ---
 
@@ -71,12 +94,11 @@ cp profile.example.json profile.json
 
 ---
 
-## 线上示范站与可选深度定制
+## 开源免费本地版 vs 深度定制旗舰站
 
 - **线上旗舰示范站**：[https://read.byronkit.com](https://read.byronkit.com)（包含 5 期跨学科示范长文、原生交互微实验、A4 早报打印与日/夜双主题体验）。
-- **开源免费 vs 深度定制**：
-  - **免费开源（本仓库）**：完整包含通用的本地 Agent Skill 与配置模板，方便喜欢自己动手的极客免费搭起本地基础版；
-  - **深度定制（可选）**：如果你不想折腾版面设计、专属交互微实验、独立域名与云端自动化托管，或希望为零基础学习者定制一整套 30 天专属学科阶梯，欢迎来信交流：`read@byronkit.com`。
+- **开源免费（本仓库）**：完整包含通用的本地 Agent Skill 与配置模板，方便喜欢自己动手的极客免费搭起本地基础版；
+- **深度定制（可选）**：如果你不想折腾版面设计、专属交互微实验、独立域名与云端自动化托管，或希望为零基础学习者定制一整套 30 天专属学科阶梯，欢迎来信交流：`read@byronkit.com`。
 
 ---
 
