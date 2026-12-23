@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 486" width="880" height="486" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">跨越三个世界的石头剪刀布循环对照图</title>
+  <desc id="fig2-desc">三栏对照信息图：第一栏展示自走棋中前期速攻、后期大核、前排反伤的三角循环克制；第二栏展示加州侧斑蜥蜴橙喉霸主、蓝喉护卫、黄喉潜行的生态演化循环；第三栏展示三位理性评委在两两盲测投票中产生的孔多塞循环。</desc>
+  <defs>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent, #D94F3D)"/>
+    </marker>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--sage, #1D8348)"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--indigo, #0071E3)"/>
+    </marker>
+  </defs>
+
+  <style>
+    .c-pill { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+    .c-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink, #1D1D1F); }
+    .c-sub { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 12px; fill: var(--ink-secondary, #6E6E73); }
+    .c-node { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+    .c-edge { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink-secondary, #6E6E73); }
+    .c-box-h { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; font-weight: 700; fill: var(--ink, #1D1D1F); }
+    .c-box-p { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 12px; fill: var(--ink-secondary, #6E6E73); }
+    .c-mono { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink, #1D1D1F); }
+  </style>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="880" height="486" rx="10" fill="var(--surface-soft, #F5F5F7)"/>
+
+  <!-- ==================== CARD 1: AUTO-CHESS ==================== -->
+  <rect x="20" y="20" width="268" height="446" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--border, #E5E5EA)" stroke-width="1.5"/>
+  <rect x="38" y="36" width="112" height="24" rx="10" fill="var(--accent-soft, #FDF0EE)"/>
+  <text x="94" y="52" text-anchor="middle" class="c-pill" fill="var(--accent-ink, #B83728)">01 · 策略游戏</text>
+  <text x="38" y="84" class="c-title">自走棋版本克制环</text>
+  <text x="38" y="103" class="c-sub">8 人混战的动态生态博弈</text>
+  <line x1="38" y1="115" x2="270" y2="115" stroke="var(--border, #E5E5EA)" stroke-width="1"/>
+
+  <!-- Triangle arrows (Card 1 center: 154, 218) -->
+  <!-- Top -> Bottom-Right -->
+  <path d="M 184 166 Q 210 188 212 228" fill="none" stroke="var(--accent, #D94F3D)" stroke-width="2" marker-end="url(#arr-terra)"/>
+  <text x="247" y="196" text-anchor="middle" class="c-edge">节奏压死</text>
+
+  <!-- Bottom-Right -> Bottom-Left -->
+  <path d="M 182 268 Q 154 284 126 268" fill="none" stroke="var(--accent, #D94F3D)" stroke-width="2" marker-end="url(#arr-terra)"/>
+  <text x="154" y="298" text-anchor="middle" class="c-edge">高爆发击穿</text>
+
+  <!-- Bottom-Left -> Top -->
+  <path d="M 96 228 Q 98 188 124 166" fill="none" stroke="var(--accent, #D94F3D)" stroke-width="2" marker-end="url(#arr-terra)"/>
+  <text x="61" y="196" text-anchor="middle" class="c-edge">肉盾耗死</text>
+
+  <!-- Nodes -->
+  <rect x="114" y="136" width="80" height="32" rx="16" fill="var(--accent, #D94F3D)"/>
+  <text x="154" y="156" text-anchor="middle" class="c-node">前期速攻</text>
+
+  <rect x="176" y="236" width="80" height="32" rx="16" fill="var(--indigo, #0071E3)"/>
+  <text x="216" y="256" text-anchor="middle" class="c-node">后期大核</text>
+
+  <rect x="52" y="236" width="80" height="32" rx="16" fill="var(--sage, #1D8348)"/>
+  <text x="92" y="256" text-anchor="middle" class="c-node">前排反伤</text>
+
+  <!-- Bottom insight -->
+  <rect x="36" y="324" width="236" height="124" rx="10" fill="var(--surface-soft, #F5F5F7)"/>
+  <text x="50" y="348" class="c-box-h">为什么没有永远的 T0？</text>
+  <text x="50" y="372" class="c-box-p">一旦攻略榜把「速攻」捧成第一，</text>
+  <text x="50" y="392" class="c-box-p">满大街抢卡会让克星「反伤」胜</text>
+  <text x="50" y="412" class="c-box-p">率飙升——攻略越火，死得越快。</text>
+  <text x="50" y="434" class="c-box-p" font-weight="600" fill="var(--accent-ink, #B83728)">→ 需用 α-Rank 评估长期生态占比</text>
+
+  <!-- ==================== CARD 2: SIDE-BLOTCHED LIZARD ==================== -->
+  <rect x="306" y="20" width="268" height="446" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--border, #E5E5EA)" stroke-width="1.5"/>
+  <rect x="324" y="36" width="144" height="24" rx="10" fill="var(--sage-soft, #EAF7EF)"/>
+  <text x="396" y="52" text-anchor="middle" class="c-pill" fill="var(--sage, #1D8348)">02 · Nature 1996</text>
+  <text x="324" y="84" class="c-title">加州侧斑蜥蜴三态环</text>
+  <text x="324" y="103" class="c-sub">自然界自带的活体石头剪刀布</text>
+  <line x1="324" y1="115" x2="556" y2="115" stroke="var(--border, #E5E5EA)" stroke-width="1"/>
+
+  <!-- Triangle arrows (Card 2 center: 440, 218) -->
+  <path d="M 470 166 Q 496 188 498 228" fill="none" stroke="var(--sage, #1D8348)" stroke-width="2" marker-end="url(#arr-sage)"/>
+  <text x="533" y="196" text-anchor="middle" class="c-edge">武力抢地</text>
+
+  <path d="M 468 268 Q 440 284 412 268" fill="none" stroke="var(--sage, #1D8348)" stroke-width="2" marker-end="url(#arr-sage)"/>
+  <text x="440" y="298" text-anchor="middle" class="c-edge">严密盯防</text>
+
+  <path d="M 382 228 Q 384 188 410 166" fill="none" stroke="var(--sage, #1D8348)" stroke-width="2" marker-end="url(#arr-sage)"/>
+  <text x="347" y="196" text-anchor="middle" class="c-edge">潜行偷家</text>
+
+  <!-- Lizard throat morph nodes -->
+  <rect x="400" y="136" width="80" height="32" rx="16" fill="#D94F3D"/>
+  <text x="440" y="156" text-anchor="middle" class="c-node">橙喉霸主</text>
+
+  <rect x="462" y="236" width="80" height="32" rx="16" fill="#0071E3"/>
+  <text x="502" y="256" text-anchor="middle" class="c-node">蓝喉护卫</text>
+
+  <rect x="338" y="236" width="80" height="32" rx="16" fill="#C98500"/>
+  <text x="378" y="256" text-anchor="middle" class="c-node">黄喉潜行</text>
+
+  <!-- Bottom insight -->
+  <rect x="322" y="324" width="236" height="124" rx="10" fill="var(--surface-soft, #F5F5F7)"/>
+  <text x="336" y="348" class="c-box-h">6 年一轮回的演化平衡</text>
+  <text x="336" y="372" class="c-box-p">橙喉地盘太大顾不过来，被伪装</text>
+  <text x="336" y="392" class="c-box-p">成雌性的黄喉钻空子；蓝喉专守</text>
+  <text x="336" y="412" class="c-box-p">一偶克黄喉，却打不过暴力橙喉。</text>
+  <text x="336" y="434" class="c-box-p" font-weight="600" fill="var(--sage, #1D8348)">→ 谁也没灭绝，共存数百万年</text>
+
+  <!-- ==================== CARD 3: CONDORCET BLIND TEST ==================== -->
+  <rect x="592" y="20" width="268" height="446" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--border, #E5E5EA)" stroke-width="1.5"/>
+  <rect x="610" y="36" width="136" height="24" rx="10" fill="var(--indigo-soft, #EBF4FF)"/>
+  <text x="678" y="52" text-anchor="middle" class="c-pill" fill="var(--indigo, #0071E3)">03 · 投票与盲测</text>
+  <text x="610" y="84" class="c-title">审片盲测孔多塞循环</text>
+  <text x="610" y="103" class="c-sub">3 位理性评委投出无解死环</text>
+  <line x1="610" y1="115" x2="842" y2="115" stroke="var(--border, #E5E5EA)" stroke-width="1"/>
+
+  <!-- Mini ballot card -->
+  <rect x="612" y="126" width="228" height="72" rx="10" fill="var(--surface-soft, #F5F5F7)" stroke="var(--border, #E5E5EA)" stroke-width="1"/>
+  <text x="626" y="147" class="c-mono">评委甲（重画质）：片 A  &gt;  片 B  &gt;  片 C</text>
+  <text x="626" y="167" class="c-mono">评委乙（重节奏）：片 B  &gt;  片 C  &gt;  片 A</text>
+  <text x="626" y="187" class="c-mono">评委丙（重故事）：片 C  &gt;  片 A  &gt;  片 B</text>
+
+  <!-- Compact cycle below ballots (center: 726, 258) -->
+  <path d="M 744 226 Q 770 242 770 264" fill="none" stroke="var(--indigo, #0071E3)" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="794" y="246" text-anchor="middle" class="c-edge">2:1 胜</text>
+
+  <path d="M 754 290 Q 726 306 698 290" fill="none" stroke="var(--indigo, #0071E3)" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="726" y="312" text-anchor="middle" class="c-edge">2:1 胜</text>
+
+  <path d="M 682 264 Q 682 242 708 226" fill="none" stroke="var(--indigo, #0071E3)" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="658" y="246" text-anchor="middle" class="c-edge">2:1 胜</text>
+
+  <circle cx="726" cy="222" r="18" fill="var(--accent, #D94F3D)"/>
+  <text x="726" y="227" text-anchor="middle" class="c-node">A</text>
+
+  <circle cx="772" cy="284" r="18" fill="var(--indigo, #0071E3)"/>
+  <text x="772" y="289" text-anchor="middle" class="c-node">B</text>
+
+  <circle cx="680" cy="284" r="18" fill="var(--ochre, #B26B00)"/>
+  <text x="680" y="289" text-anchor="middle" class="c-node">C</text>
+
+  <!-- Bottom insight -->
+  <rect x="608" y="324" width="236" height="124" rx="10" fill="var(--surface-soft, #F5F5F7)"/>
+  <text x="622" y="348" class="c-box-h">个体全理性，群体照样成环</text>
+  <text x="622" y="372" class="c-box-p">盲测 PK 时 A 赢 B、B 赢 C，可</text>
+  <text x="622" y="392" class="c-box-p">A 碰上 C 却以 1:2 落败！因为</text>
+  <text x="622" y="412" class="c-box-p">审美本就是多维的，强排第一</text>
+  <text x="622" y="434" class="c-box-p" font-weight="600" fill="var(--indigo, #0071E3)">→ 往往只是抽样顺序的偶然</text>
+</svg>

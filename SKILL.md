@@ -1,11 +1,13 @@
 ---
 name: cognitive-horizon
-description: Privacy-first local & desktop AI cognitive expansion skill with zero-manual-JSON interactive onboarding and automatic session/memory scanning. Compatible with international and domestic mainstream AI agents including Claude Code, Codex, Cursor, Trae, WorkBuddy, 豆包工作, OpenClaw, Qoder, and Kimi. Automatically builds a sanitized cognitive profile in one conversational turn, incrementally tracks recent topics without leaving the user's machine, and generates a daily 70% focused depth + 30% cross-domain serendipity brief with verified sources, 1 interactive micro-lab, A4 print layout, and a 3-question feedback loop.
+description: Privacy-first local & desktop AI cognitive expansion skill with a zero-dependency Python 3 static reading site engine, zero-manual-JSON interactive onboarding, and automatic session/memory scanning. Compatible with international and domestic mainstream AI agents including Claude Code, Codex, Cursor, Trae, WorkBuddy, 豆包工作, OpenClaw, Qoder, and Kimi. Automatically builds a sanitized cognitive profile in one conversational turn, writes adaptive-depth illustrated issues into content/articles/, compiles a lightweight personal magazine homepage and flagship article reader with inline glossary annotations, interactive micro-labs, 3-question feedback quiz, and A4 print layout via pure Python 3 stdlib.
 ---
 
-# Cognitive Horizon — Local Daily Cognitive Brief Skill
+# Cognitive Horizon — Local Daily Cognitive Reading Site Skill
 
-Turn your local AI agent into a **zero-config, privacy-first daily cognitive curator** that breaks through the *"don't know what you don't know"* blind spot — delivering one illustrated, depth-adaptive local brief every morning tailored to your **Zone of Proximal Development (ZPD)**.
+Turn your local AI agent into a **zero-config, privacy-first daily cognitive curator & personal magazine publisher** that breaks through the *"don't know what you don't know"* blind spot — delivering an illustrated, depth-adaptive personal reading site every morning tailored to your **Zone of Proximal Development (ZPD)**.
+
+This repository ships with a **complete, zero-dependency Python 3 static site generator** (`scripts/build.py` + `scripts/new_article.py` + `templates/styles.css` + `templates/app.js` + 1 complete inaugural sample issue under `content/articles/2026-12-23-why-rankings-lie/`). **Zero `npm`, zero `pip`, zero external CDN dependencies** — pure Python 3.9+ stdlib builds a lightweight Apple Newsroom personal homepage and flagship article reader in ~0.1 seconds.
 
 ---
 
@@ -21,16 +23,16 @@ Instead, initiate **at most 1 short, natural conversational turn** asking just t
    - Proactively state the hard privacy denylist up front: **never** read `.env*`, API keys/tokens, `~/.ssh`, `~/.aws`, passwords, or any private folder the user excludes.
 2. **Optional Zero-Foundation New Domain (零基础新领域，可选)**:
    - Ask if there is any brand-new field they have been wanting to learn *"from scratch without knowing where to start"* (completely optional — replying "none / you decide" is fine).
-3. **Reading Style & Daily Time (阅读与推送偏好)**:
-   - Confirm preferred daily time (default `09:00`) and tone (relaxed beginner-friendly magazine storytelling vs. slightly deeper technical intuition).
+3. **Personal Site Name, Reading Style & Daily Time (站名与阅读偏好)**:
+   - Confirm preferred daily time (default `09:00`), tone (relaxed beginner-friendly magazine storytelling vs. slightly deeper technical intuition), and optional personal site name (default `我的认知边界`).
 
 ### What Happens Immediately After the User's 1-Sentence Reply
 Even if the user simply replies *"Sure, go ahead and scan"* (「可以，你帮我扫」):
 1. Perform the authorized read-only scan of recent local AI session topics and optional workspace headings;
 2. Distill findings strictly in memory into **3–5 completely sanitized, abstract disciplinary concepts**;
-3. **Automatically generate and write `profile.json`** (and initialize `learning-log.md`) — zero manual editing required;
+3. **Automatically generate and write `profile.json`**, update `site.json` with the user's preferred title/tagline, and initialize `learning-log.md` — zero manual editing required;
 4. Show the user a concise **3-line human-readable summary** of the cognitive profile just created;
-5. Immediately generate **Issue #001** (Markdown + standalone single-file HTML reader with 1 interactive micro-lab + 3-question quiz + A4 print mode), and offer to help set up a daily `09:00` local schedule if desired.
+5. Immediately author their first bespoke issue under `content/articles/<YYYY-MM-DD-slug>/`, compile the full multi-issue site with `python3 scripts/new_article.py validate --build`, give them the 1-line local preview command (`python3 -m http.server -d dist 8787` → `http://127.0.0.1:8787/`), and offer to help set up a daily `09:00` local schedule if desired.
 
 ---
 
@@ -43,12 +45,12 @@ On every subsequent daily run:
 1. Check `local_radar.session_radar.last_scanned_at` in `profile.json`;
 2. Automatically perform a read-only incremental scan of **new local AI session titles/summaries** and authorized `README.md`/note headings created since the last issue;
 3. Refresh the agent's local concept focus in `profile.json` and update `last_scanned_at`;
-4. Combine refreshed signals with `learning-log.md` and any pasted quiz feedback from the previous issue.
+4. Combine refreshed signals with `learning-log.md`, existing folders under `content/articles/`, and any pasted quiz feedback from the previous issue.
 
 ### Hard Privacy Guardrails (Privacy Stays Local)
 - **Read-Only High-Level Signals Only**: Scan only session titles/topic summaries, `README.md` overviews, and note headings within authorized scope. Never ingest full private source implementations, diaries, or raw chat transcripts.
 - **Absolute Denylist (Never Read)**: `.env`, `.env.*`, `*.pem`, `*.key`, `*secret*`, `*token*`, `~/.ssh`, `~/.aws`, `~/.gnupg`, keychains, browser profiles, private finance/medical folders, and any user-excluded paths in `local_radar.denylist`.
-- **Mandatory In-Memory Sanitization**: Before issuing any web search query or writing a single line of an article, compress local clues into **3–5 abstract domain concepts** (e.g., *"non-transitive games"*, *"memory bandwidth wall"*, *"minimum description length"*). **Zero** private project names, local file paths, client/company names, verbatim personal notes, or credentials may ever leak into search queries, `index.md`, `index.html`, or logs.
+- **Mandatory In-Memory Sanitization**: Before issuing any web search query or writing a single line of an article, compress local clues into **3–5 abstract domain concepts** (e.g., *"non-transitive games"*, *"memory bandwidth wall"*, *"minimum description length"*). **Zero** private project names, local file paths, client/company names, verbatim personal notes, or credentials may ever leak into search queries, `article.json`, `body.md`, `dist/`, or logs.
 
 ---
 
@@ -58,7 +60,7 @@ Select **one** fresh topic per issue:
 
 - **70% Mainline Expansion**: Connect a freshly distilled local session concept — or the next step in `zero_foundation_tracks` for beginners learning a brand-new field (Week 1 everyday analogies → Week 2 visual structure → Week 3–4 real cases) — to a deeper first-principles model sitting just half a step above current familiarity.
 - **30% Serendipitous Cross-Domain Discovery**: Deliberately introduce an unexpected, high-leverage mental model from a distant field (evolutionary biology, film editing, queueing theory, information theory, behavioral economics) to create a genuine *"aha"* encounter.
-- **Zero Duplication**: Cross-check `learning-log.md` and `./issues/` so no slug or core mental model is repeated.
+- **Zero Duplication**: Cross-check `learning-log.md` and `content/articles/` so no slug or core mental model is repeated.
 - **Quiz Feedback Calibration**:
   - Previous self-check `0–1/3`: slow down slightly, increase everyday metaphors and inline glossary scaffolding;
   - Previous self-check `2/3`: maintain current ZPD stride;
@@ -66,71 +68,54 @@ Select **one** fresh topic per issue:
 
 ---
 
-## Phase 3: Verified Research, Interactive Micro-Lab & Local Output
+## Phase 3: Verified Research, Article Authoring & Zero-Dependency Build
 
-1. **Mandatory Live Source Verification**: Verify every cited paper, DOI, book, and explainer online before citing (**zero fabricated URLs/DOIs**). Include 5–8 verified links tagged `Intro` / `Deep Dive` / `Paper`.
-2. **Story-First Editorial Brief (Adaptive Length — Depth Over Arbitrary Limits)**:
-   - **Adaptive-to-Topic Depth Principle**: Do **not** impose a hard word-count or minute cap. Keep light, self-contained concepts crisp and punchy (never pad with filler just to hit a quota), and expand deep, multi-layered principles thoroughly (never truncate key reasoning just to squeeze under a ceiling). Dynamically estimate `{{READING_TIME}}` from the finished brief's actual length (~400 Chinese chars/min or ~220 English words/min);
-   - Open with a vivid counter-intuitive everyday scene + a **30-second TL;DR** (3 crisp bullets);
-   - Include at least 1 comparison table, 5–8 clickable inline plain-language glossary terms, and 1–2 crisp inline SVG diagrams (light/dark friendly, zero overlapping text).
-3. **1 Zero-Dependency Interactive Micro-Lab**: Embed one self-contained HTML/CSS/JS/SVG experiment directly demonstrating the article's core intuition (sliders/toggles, touch-friendly on 390px mobile, static conclusion note in `@media print`).
-4. **3-Question Self-Check + Copyable Feedback Loop**:
-   - End with 3 concrete, non-open-ended multiple-choice questions with instant plain-language explanations;
-   - Upon completing all 3, reveal a **"Copy Today's Learning Feedback"** button copying a concise 1-line summary (title + score + next-step hint) that the user can paste right back to the agent to update `learning-log.md` and tune tomorrow's difficulty.
-5. **Local Output (`./issues/<YYYY-MM-DD-slug>/`)**:
-   - `index.md` — clean Markdown brief with TL;DR, glossary, and verified sources;
-   - `index.html` — standalone single-file local HTML reader built strictly to the **Local Reader UI & Inline Glossary Spec** below (zero external CDN dependencies);
-   - Append a sanitized row to `learning-log.md` and share the local path, title, and 1-sentence hook with the user.
+**MANDATORY RULE — NEVER hand-write ad-hoc HTML pages, custom CSS layouts, or rewrite quiz/glossary JS from scratch!** Always author structured content into `content/articles/<YYYY-MM-DD-slug>/` and let `scripts/new_article.py validate --build` compile the full site using the built-in `templates/styles.css` and `templates/app.js` engine. (Only cloud-only conversational agents without local file/Python execution may fall back to clean Markdown output.)
 
----
+### 1. Mandatory Live Source Verification
+- Verify every cited paper, DOI, book, and explainer online before citing (**zero fabricated URLs/DOIs**).
+- Include **5–8 verified links** in `article.json["resources"]`, tiered as `小白入门` / `进阶深挖` / `原始论文` (or `Intro` / `Deep Dive` / `Paper`).
 
-## Local Reader UI & Inline Glossary Spec（强制使用内嵌高颜值模板）
+### 2. Scaffold & Author into `content/articles/<YYYY-MM-DD-slug>/`
+Initialize the new issue folder (auto-increments `issue` number and checks slug uniqueness):
 
-**MANDATORY RULE — NEVER hand-write ad-hoc page CSS, glossary popover JS, or quiz JS from scratch!**
-
-When generating `index.html` for a local single-issue morning brief, **read `./templates/article.template.html`** from this skill directory and fill its exact placeholder slots below. Only when a cloud-only conversational agent cannot read local template files may it fall back to outputting clean structured Markdown / minimal single-file HTML following the same typography and palette rules.
-
-### 1. Required Template Slots (`templates/article.template.html`)
-Fill every `{{PLACEHOLDER}}` cleanly (zero unreplaced `{{...}}` tokens in the final output):
-- Header & meta: `{{EDITION_NAME}}`, `{{ISSUE_BADGE}}` (e.g. `ISSUE #001`), `{{CATEGORY}}`, `{{DATE}}`, `{{READING_TIME}}` (dynamically estimated from actual finished length), `{{TITLE}}`, `{{SUBTITLE}}`
-- 30-second summary: `{{TLDR_ITEMS}}` (3 crisp `<li>...</li>` bullets)
-- Main 680px prose: `{{BODY_HTML}}` (clean semantic `<h2>`, `<h3>`, `<p>`, `<blockquote>`, `.ch-callout`, `.ch-table-wrap > table`, inline `.ch-term` buttons, and `.ch-diagram` SVGs)
-- Interactive micro-lab: `{{MICROLAB_HTML}}` + concise business logic `{{MICROLAB_JS}}`
-- 3-question quiz: `{{QUIZ_JSON}}` (pure JSON array inside `<script type="application/json" id="ch-quiz-data">`)
-- Verified references: `{{REFERENCES_HTML}}` (`<li><a class="ch-ref" ...>...</a></li>` items with `.ch-tier`, `.ch-tier--deep`, or `.ch-tier--paper` badges)
-
-### 2. Inline Underlined Glossary（术语划线批注写法）
-Pick **5–8 core or unfamiliar terms** in `{{BODY_HTML}}` and wrap each using the template's pre-wired button markup (styled with `border-bottom: 1.5px dashed`):
-
-```html
-<button type="button" class="ch-term" data-term="词条名" data-metaphor="一句生活大白话类比" data-def="一句核心原理定义">词条名</button>
+```bash
+python3 scripts/new_article.py scaffold \
+  --slug 2026-12-24-your-topic \
+  --title "吸引普通人读下去的主标题" \
+  --subtitle "一句反直觉副标题" \
+  --category "博弈与决策"
 ```
 
-The template's built-in JS automatically opens a viewport-clamped floating popover on click/keyboard activation (zero layout shift, `Esc` & outside-click dismiss) and builds a clean **"核心词条附注"** appendix at the end when printed under `@media print`.
+Fill three clean artifacts inside `content/articles/<YYYY-MM-DD-slug>/`:
 
-### 3. Dual-Theme Inline SVG Diagrams（`.ch-diagram`）
-Wrap each hand-crafted inline SVG inside `.ch-diagram` and reference the template's semantic CSS variables (`var(--svg-bg)`, `var(--svg-surface)`, `var(--svg-ink)`, `var(--svg-muted)`, `var(--svg-grid)`, `var(--svg-accent)`, `var(--svg-warm)`, `var(--svg-green)`, `var(--svg-red)`) so every diagram renders crisply in both Light (`#FBFBFD` / `#1D1D1F`) and Dark (`#0B0C10` / `#F5F5F7`) modes without hardcoded dark-only or light-only colors.
+1. **`article.json`**:
+   - Metadata: `issue`, `slug`, `title`, `subtitle`, `date`, `category`, `tags`, `reading_time` (set to `"auto"` so `build.py` dynamically estimates reading minutes from the finished word count!), `zpd_level`, `hook`, `tldr` (3 crisp 30-second bullets), `cover`, `figures`, `glossary` (**5–8 plain-language terms**), `faq` (3–5 Q&As), `resources` (5–8 verified URLs), and `quiz` (**3 concrete, non-open-ended multiple-choice questions** with plain-language explanations).
+2. **`body.md` — Adaptive-to-Topic Depth Principle**:
+   - Do **not** impose a hard word-count or minute cap. Keep light, self-contained concepts crisp and punchy (never pad with filler just to hit a quota), and expand deep, multi-layered principles thoroughly (never truncate key reasoning just to squeeze under a ceiling). `build.py` dynamically estimates reading time from actual length (~400 Chinese chars/min or ~220 English words/min).
+   - Open with a vivid counter-intuitive everyday scene; include at least 1 Markdown comparison table, `:::callout 标题` insight boxes, **5–8 inline `[[术语]]` or `[[术语|显示词]]` glossary markers** (automatically rendered as `1.5px dashed` clickable plain-language cards with zero layout shift), `::figure[key]` inline dual-theme SVG diagrams, and `::microlab[key]` interactive micro-lab placement.
+3. **`assets/` Visuals & Custom Interactive Micro-Lab**:
+   - **Cover visual**: Save a clean editorial cover (`.webp`/`.avif`, `.png`, or hand-crafted dual-theme `.svg`) under `assets/` and reference it in `article.json["cover"]["src"]`.
+   - **1–2 inline dual-theme SVG diagrams** (`assets/diagram-*.svg`): Valid XML, crisp coordinates, zero overlapping text, using semantic CSS variables (`var(--surface)`, `var(--surface-soft)`, `var(--ink)`, `var(--ink-secondary)`, `var(--border)`, `var(--accent)`, `var(--indigo)`, `var(--sage)`, `var(--ochre)`). `build.py` automatically namespaces all internal SVG IDs and inlines them with zero external HTTP requests.
+   - **1 Zero-Dependency Interactive Micro-Lab (`::microlab[key]`)**: Declare a bespoke micro-lab right inside `article.json["microlabs"][key]` with `title`, `lead`, `html`, `script`, and `print_note` (reusing `.microlab__controls`, `input[type="range"].ml-range` with `window.CH.syncRange(el, text)`, `.ml-seg` / `.ml-seg__btn`, `.ml-split`, `.ml-box`, `.ml-bar-row`, `.ml-svg-wrap`, `.ml-kpis` / `.ml-kpi`), or reference any built-in demo lab (`clone-sim`, `littles-law`, `motion-rhythm`, `roofline-sim`, `mdl-sim`).
 
-### 4. Pre-Styled Micro-Lab Shell（`.ch-lab`）
-Build `{{MICROLAB_HTML}}` with `<section class="ch-lab">` reusing the template's ready-made controls: `input[type="range"].ch-range` (call `window.CH.syncRange(el, text)` on input), `.ch-seg` / `.ch-seg__btn`, `.ch-lab__stage`, `.ch-bar-row`, `.ch-metrics` / `.ch-metric`, and a `.ch-lab-print-note` static takeaway for A4 paper printing.
+### 3. Validate, Build & Local Preview (Zero `npm` / Zero `pip`)
+Run validation + pure Python 3 compilation:
 
-### 5. JSON-Driven 3-Question Quiz（`#ch-quiz-data`）
-Never rewrite quiz HTML or scoring JS! Populate `{{QUIZ_JSON}}` with a valid JSON array of 3 objects:
-
-```json
-[
-  {
-    "question": "具体情境选择题题干",
-    "options": ["选项 A", "选项 B", "选项 C", "选项 D"],
-    "answerIndex": 1,
-    "explanation": "选完即现的通俗原理解析"
-  }
-]
+```bash
+python3 scripts/new_article.py validate --build
 ```
 
-The template automatically renders all 3 cards (`>= 44px` touch targets, `390px` zero horizontal overflow), highlights right/wrong answers, and unlocks the 1-click **"复制今日学习反馈"** button upon completing all 3 questions.
+This outputs a complete static multi-issue reading site into `./dist/` containing:
+- **Lightweight Personal Magazine Homepage (`dist/index.html`)**: Compact frosted-glass nav, restrained personal masthead (`已收录 N 期 · 覆盖 M 个领域`), sliding segmented category filter, and `1 Large Lead + 2×2` Apple Newsroom gallery cards (articles visible immediately above the fold, Light/Dark dual theme persisted in `localStorage`).
+- **Flagship Article Reader (`dist/articles/<slug>/index.html`)**: Sticky reading progress bar, wide-screen (`>= 1260px`) quiet sticky mini TOC with Scroll Spy, `680px` editorial typography (`line-height: 1.9`), dashed inline glossary cards, inline dual-theme SVGs, interactive micro-lab, 3-question self-check + 1-click **"复制今日学习反馈"** placed before verified references, prev/next issue pager, and A4 `@media print` morning newspaper layout (`390px` zero horizontal overflow, `>= 44px` touch targets, WCAG AA contrast, zero external CDNs).
+- **Clean Markdown & Feeds**: `dist/articles/<slug>/index.md`, `dist/rss.xml`, `dist/articles.json`, `dist/llms.txt`, and `dist/llms-full.txt`.
 
-### 6. Built-In Design Baseline & Scope Boundary
-- Golden single-column `max-width: 680px`, `line-height: 1.85`–`1.88`, `16px–17px` native system font stack, semantic Light/Dark toggle persisted to `localStorage` with **WCAG AA** contrast, `390px` zero overflow, `>= 44px` controls, A4 `@media print` newspaper layout, and **zero external CDN dependencies**.
-- Scope boundary: this template is dedicated exclusively to crisp, zero-dependency single-issue local morning briefs without heavy multi-page frameworks.
+Start or share the local preview command so the user can open their personal reading site right away:
 
+```bash
+python3 -m http.server -d dist 8787
+# Open http://127.0.0.1:8787/ in your browser
+```
+
+Finally, append a sanitized row to `learning-log.md` and send the user the title, 1-sentence hook, dynamic reading time, and local URL.

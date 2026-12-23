@@ -1,31 +1,53 @@
-# Cognitive Horizon Skill · 认知边界开源本地版
+# Cognitive Horizon Skill · 认知边界开源本地个人阅读站
 
 > **过去我们用 AI 寻找答案，现在让 AI 帮你打破「不知道自己不知道」的盲区——每天早 9 点，给自己一次必然的知识偶遇。**
 >
-> *A zero-config, privacy-first Agent Skill that pairs your local AI workflow with a daily, depth-adaptive cross-disciplinary learning brief (70% focused depth + 30% serendipitous cross-domain discovery).*
+> *A zero-config, privacy-first Agent Skill + zero-dependency Python 3 static reading site engine (lightweight Apple Newsroom homepage + flagship article reader) that pairs your local AI workflow with a daily, depth-adaptive cross-disciplinary learning brief (70% focused depth + 30% serendipitous cross-domain discovery).*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Zero Deps](https://img.shields.io/badge/Build-Python%203%20Stdlib%20Only-30D158)](#30-秒本地直接跑出成品)
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-read.byronkit.com-0071E3)](https://read.byronkit.com)
 [![Compatible](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Trae%20%7C%20OpenClaw%20%7C%20WorkBuddy%20%7C%20%E8%B1%86%E5%8C%85%E5%B7%A5%E4%BD%9C%20%26%20More-1D1D1F)](#支持的本地与桌面-ai-智能体)
 
 <p align="center">
+  <img src="./docs/images/local-home-preview.png" alt="认知边界 · 开源本地轻量个人阅读首页实景预览" width="100%">
+  <br>
+  <em>开源版自带效果预览 — 克隆后运行一行 Python 3 命令即可生成的轻量化个人杂志首页（一屏见文章、亮/暗双主题、零外部依赖）</em>
+</p>
+
+<details>
+<summary>查看线上旗舰示范站预览（read.byronkit.com）</summary>
+
+<p align="center">
   <a href="https://read.byronkit.com">
-    <img src="./docs/images/hero-dark.png" alt="认知边界 · 旗舰暗黑首屏预览" width="100%">
+    <img src="./docs/images/hero-dark.png" alt="认知边界 · 旗舰示范站预览" width="100%">
   </a>
   <br>
   <em>旗舰示范站实景预览 — 体验全部 5 期跨学科长文与原生交互微实验：<a href="https://read.byronkit.com">read.byronkit.com</a></em>
 </p>
 
+</details>
+
+---
+
+## 直接复用同款高颜值引擎：轻量首页 + 旗舰文章阅读器
+
+本开源仓库不是一个空壳提示词，而是**直接把真实网站的文章阅读器与纯 Python 3 静态站构建引擎完整打包开源**——零 `npm`、零 `pip`、零外部 CDN，拉下来运行一行命令 0.1 秒即刻生成你自己的多期个人杂志站！
+
+- **首页轻量化，打开一屏见文章**：砍掉一切重型宣传模块，只保留极简毛玻璃顶栏、克制的个人刊头（已收录期数 / 覆盖领域 / 阅读最新一期）+ 滑动分段分类筛选 + `1 大主推 + 2×2` 苹果画廊卡片；
+- **文章页 100% 旗舰原汁原味**：毛玻璃顶栏与丝滑阅读进度条、宽屏静谧悬浮目录（Scroll Spy）、`680px` 舒适单栏排版、亮/暗双主题一键切换、行间虚线词条轻点展开大白话卡片、双主题内联中文 SVG 图解、原生交互微实验框架（内置创刊示范实验并支持 AI 扩展新实验）、随堂三题前置与一键复制学习反馈、文末上一篇/下一篇继续阅读，以及精致的 A4 早报打印版；
+- **内置 1 篇完整创刊示范文章**：仓库自带 `content/articles/2026-12-23-why-rankings-lie/`（含双尺寸 AVIF/WebP 封面、2 张中文内联 SVG 图解与「克隆体操控实时模拟器」），克隆后立刻体验成品效果！
+
 ---
 
 ## 效果预览 · Live Showcase
 
-| 苹果浅色画廊 · 5 期跨学科示范刊物 | 最近发展区（ZPD）· 150 粒子认知演进 |
+| 苹果浅色画廊 · 跨学科期刊卡片 | 最近发展区（ZPD）· 70/30 认知拓展 |
 | :---: | :---: |
 | [![浅色期刊画廊](./docs/images/archive-light.png)](https://read.byronkit.com/#archive) | [![最近发展区粒子演进](./docs/images/scrolly-zpd-dark.png)](https://read.byronkit.com/#story) |
-| **直达样刊**：打开即见 5 期跨学科图文长文与分类筛选 | **70/30 配比**：从舒适区向最近发展区每天稳步拓展半步 |
+| **一屏见文章**：轻量化个人首页直接复用同款画廊与分段筛选 | **70/30 配比**：从舒适区向最近发展区每天稳步拓展半步 |
 
-| 互动微实验 · 克隆体操控实时模拟器（暗色） | 互动微实验 · Roofline 算力墙与带宽墙（浅色） |
+| 互动微实验 · 克隆体操控实时模拟器（仓库内置） | 互动微实验 · Roofline 算力墙与带宽墙（浅色） |
 | :---: | :---: |
 | [![克隆体操控模拟器](./docs/images/microlab-clone-dark.png)](https://read.byronkit.com/articles/2026-12-23-why-rankings-lie/) | [![Roofline 屋顶图滑块](./docs/images/microlab-roofline-light.png)](https://read.byronkit.com/articles/2026-12-20-roofline-and-llm-speed-wall/) |
 | 亲手拖动剪刀克隆体数量，直观验证 Nash Averaging 克隆不变性 | 拖动 Batch Size 看工作点从红色显存带宽斜坡爬上蓝色算力屋顶 |
@@ -34,15 +56,32 @@
 
 ## 一键接入 Prompt（推荐 · 30 秒零手工配置）
 
-**不需要 `git clone`，也不需要手改任何 JSON！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor**，或国内主流智能体（如 **Trae / WorkBuddy / 豆包工作 / OpenClaw / Qoder / Kimi** 等任何支持 `SKILL.md` 或记忆体系的 AI 助手）：
+**不需要手改任何 JSON，也不需要折腾前端环境！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor**，或国内主流智能体（如 **Trae / WorkBuddy / 豆包工作 / OpenClaw / Qoder / Kimi** 等任何支持 `SKILL.md` 或记忆体系的 AI 助手）：
 
 ```text
-请帮我下载并启用开源仓库 https://github.com/Cooperun/cognitive-horizon-skill（包含 SKILL.md 与内置单篇早报模板 templates/article.template.html）。
+请帮我克隆开源模板仓库 https://github.com/Cooperun/cognitive-horizon-skill（内置 SKILL.md、纯 Python 3 静态站引擎 scripts/build.py、轻量化个人杂志首页与旗舰文章阅读器模板 templates/，以及 1 篇创刊示范文章）。
 
-安装完成后，请直接进入首次交互式初始化，不要让我手动复制或编辑任何 JSON 文件：
+克隆完成后，请严格按 SKILL.md 进入首次交互式初始化，不要让我手动复制或编辑任何 JSON 文件：
 1. 先用简短的一句话向我确认：是否允许你以只读方式自动扫描我近期的本地 AI 会话主题（以及可选的工作区 README / 笔记标题），并严格遵守隐私黑名单（绝不读取 .env、密钥、~/.ssh、密码或我排除的私密目录）；
-2. 顺便问我有没有「想学但完全不知从何入手」的零基础新领域，以及习惯每天几点看（默认早 09:00）；
-3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏、帮我生成本地持久化配置 profile.json，严格使用仓库内置的 templates/article.template.html 模板按「70% 主线深化 + 30% 跨界偶遇」立刻生成第 1 期本地图文早报（含术语划词弹窗、1 个原生交互微实验、3 题随堂自测、学习反馈复制和 A4 早报打印版），并在完成后问我是否需要配置每天早 9 点自动运行。
+2. 顺便问我有没有「想学但完全不知从何入手」的零基础新领域、希望个人阅读站叫什么名字（默认「我的认知边界」），以及习惯每天几点看（默认早 09:00）；
+3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏，自动生成 profile.json 并更新 site.json，按「70% 主线深化 + 30% 跨界偶遇、不设硬性篇幅限制」在 content/articles/ 下写入我的第一篇专属文章（含行间 [[词条]]、双主题 SVG 图解、1 个原生交互微实验、3 题随堂自测与核实来源），运行 python3 scripts/new_article.py validate --build 编译出多期本地个人阅读站 dist/，并告诉我如何用 python3 -m http.server -d dist 8787 在浏览器打开阅读，最后问我是否需要配置每天早 9 点自动运行。
+```
+
+---
+
+## 30 秒本地直接跑出成品
+
+如果你只是想立刻在自己电脑上体验这套模板（无需安装任何依赖，仅需系统自带 Python 3）：
+
+```bash
+git clone https://github.com/Cooperun/cognitive-horizon-skill.git
+cd cognitive-horizon-skill
+
+# 校验创刊示范文章 + 0.1 秒纯 Python 编译多期阅读站到 dist/
+python3 scripts/new_article.py validate --build
+
+# 启动本地静态预览服务器，浏览器打开 http://127.0.0.1:8787/
+python3 -m http.server -d dist 8787
 ```
 
 ---
@@ -50,29 +89,47 @@
 ## 为什么几乎零人工介入？
 
 ```text
-  ① 发一段 Prompt         ──▶  AI 自动下载并安装 SKILL.md
+  ① 发一段 Prompt         ──▶  AI 自动克隆仓库并读取 SKILL.md
           │
           ▼
   ② 回一句授权            ──▶  哪怕只回「可以，你帮我扫」，AI 自动只读扫描近期会话主题、
-                                本地脱敏提炼概念并自动生成 profile.json（零手改 JSON）
+                                本地脱敏提炼概念并自动生成 profile.json & 更新 site.json（零手改 JSON）
           │
           ▼
-  ③ 每天早 9 点收本地早报  ──▶  自动增量扫描新会话 + 结合你粘贴的 3 题小测反馈动态校准难度，
-                                按 70% 主线深化 + 30% 跨界偶遇持续进化
+  ③ 每天早 9 点本地成刊    ──▶  自动增量扫描新会话 + 结合你粘贴的 3 题小测反馈动态校准难度，
+                                写入 content/articles/ 并运行 build.py 刷新你的专属个人阅读站
 ```
 
 ---
 
-## 为什么做这个 Skill？
+## 核心特性一览
 
-推荐算法只会不断投喂你已经知道的观点，而学术论文和厚重教材又让人望而却步。**Cognitive Horizon（认知边界）** 基于维果茨基的 **最近发展区（ZPD, Zone of Proximal Development）** 理念，结合 **70% 主线深化 + 30% 跨界惊喜偶遇** 的黄金配比，让你本地的 AI Agent 每天自动为你生成一篇：
-
-- **零门槛读得懂**：用生活故事与视觉类比讲透底层原理，不设硬性篇幅限制，按主题深度自然讲透；
-- **行间虚线词条**：轻点陌生术语即刻弹出大白话比喻卡片，不跳页、不打断阅读心流；
-- **可亲手把玩**：内嵌 1 个原生交互微实验（滑块/开关直观看穿反直觉机制）；
-- **读完验真懂**：文末附 3 道情境选择题与可一键复制的学习反馈，贴回给 AI 自动调难；
-- **内置杂志级单篇模板（告别丑网页）**：仓库直接内嵌零外部依赖的 [`templates/article.template.html`](./templates/article.template.html)，自带 680px 呼吸排版、日/夜双主题、视口防溢出划词弹层、苹果风交互实验控件、JSON 自动驱动的 3 题随堂小测与 A4 早报打印，AI 只需填内容槽位，彻底告别不同 AI 临场手写丑 CSS；
+- **零门槛读得懂**：用生活故事与视觉类比讲透底层原理，不设硬性篇幅限制，按主题深度自然讲透，并按实际字数动态估算阅读时长；
+- **行间虚线词条**：正文 `[[词条]]` 自动渲染为柔和虚线下划线，轻点即刻展开大白话比喻卡片，不跳页、不打断阅读心流；
+- **可亲手把玩**：完整保留原生交互微实验引擎（内置 5 套示范实验，且支持 AI 在 `article.json` 的 `microlabs` 字段为每篇新文章扩展专属交互实验）；
+- **读完验真懂**：文末「随堂三题」前置在参考资料之前，答完自动生成结构化学习反馈，一键复制贴回给 AI 自动调难；
+- **零依赖秒级静态引擎**：纯 Python 3 标准库（`scripts/build.py` + `scripts/new_article.py`）编译输出轻量化个人首页、旗舰文章页、每篇纯净 `index.md`、`rss.xml`、`llms.txt` 与 A4 早报打印排版；
 - **100% 隐私不出本机**：只读扫描授权的近期会话标题与摘要，在本地脱敏为抽象概念，绝不上传原文、源码或密钥。
+
+---
+
+## 仓库目录结构
+
+```text
+cognitive-horizon-skill/
+├── SKILL.md                        # AI 智能体全流程工作规范（Phase 0 交互初始化 → 采编 → 一键构建）
+├── site.json                       # 个人阅读站标题、副标与默认分类配置
+├── profile.example.json            # 认知画像结构参考（由 AI 自动生成与维护，无需手改）
+├── scripts/
+│   ├── build.py                    # 零依赖 Python 3 静态站构建引擎（输出至 dist/）
+│   └── new_article.py              # 新文章脚手架、完整性校验与一键构建工具
+├── templates/
+│   ├── styles.css                  # 轻量化个人杂志首页 + 旗舰双主题文章阅读器 + A4 打印样式
+│   └── app.js                      # 亮/暗切换、目录 Scroll Spy、划词卡片、交互微实验、随堂小测与分段筛选
+└── content/
+    └── articles/
+        └── 2026-12-23-why-rankings-lie/  # 内置创刊示范文章（含双尺寸封面、2 张 SVG 图解与交互实验）
+```
 
 ---
 
@@ -97,28 +154,11 @@
 
 ---
 
-<details>
-<summary>进阶参考：手动安装与配置格式说明（常规用户无需操作）</summary>
-
-本仓库遵循通用 `SKILL.md` 规范。如果你更习惯手动安装：
-- **本地 CLI / IDE 智能体**（Claude Code / Codex / Cursor / Trae / OpenClaw / Qoder 等）：克隆整个仓库后，将 `SKILL.md` 与 `templates/article.template.html` 一起放入对应工具的 Skills 目录（例如 `~/.claude/skills/cognitive-horizon/`、`~/.codex/skills/cognitive-horizon/`、`.cursor/skills/cognitive-horizon/` 或各工具工作区技能目录）；
-- **桌面/对话型国内智能体**（WorkBuddy / 豆包工作 / Kimi 等）：若支持导入技能文件直接导入 `SKILL.md`，或将其粘贴至自定义指令 / 个人知识库即可生效。
-
-```bash
-git clone https://github.com/Cooperun/cognitive-horizon-skill.git
-```
-
-仓库中的 [`profile.example.json`](./profile.example.json) **由 AI 在首次交互初始化时自动生成并随每日增量扫描自动维护，仅作字段结构参考，无需手动复制或编辑。**
-
-</details>
-
----
-
 ## 开源免费本地版 vs 深度定制旗舰站
 
 - **线上旗舰示范站**：[https://read.byronkit.com](https://read.byronkit.com)（包含 5 期跨学科示范长文、原生交互微实验、A4 早报打印与日/夜双主题体验）。
-- **开源免费（本仓库）**：完整包含零配置本地 Agent Skill，复制一段 Prompt 即可免费在自己电脑上跑通本地基础版；
-- **深度定制（可选）**：如果你不想折腾版面设计、每篇专属交互微实验、独立域名与云端自动化托管，或希望为零基础学习者定制一整套 30 天专属学科阶梯，欢迎来信交流：`read@byronkit.com`。
+- **开源免费（本仓库）**：完整包含零依赖静态站构建引擎、轻量化个人首页、旗舰文章阅读器与零配置本地 Agent Skill，复制一段 Prompt 即可在自己电脑上跑通；
+- **深度定制（可选）**：如果你希望拥有专属独立域名、云端全自动定时发布、定制品牌视觉与每篇专属深度交互实验，或为零基础学习者定制整套 30 天学科阶梯，欢迎来信交流：`read@byronkit.com`。
 
 ---
 

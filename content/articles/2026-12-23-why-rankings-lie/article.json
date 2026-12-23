@@ -1,0 +1,206 @@
+{
+  "issue": 1,
+  "slug": "2026-12-23-why-rankings-lie",
+  "title": "为什么排行榜和打分经常「骗人」？",
+  "subtitle": "从自走棋、加州蜥蜴到审美盲测的石头剪刀布陷阱",
+  "date": "2026-12-23",
+  "category": "博弈与决策",
+  "tags": [
+    "博弈论",
+    "排行榜陷阱",
+    "非传递性",
+    "旋转陀螺",
+    "α-Rank"
+  ],
+  "reading_time": 8,
+  "zpd_level": "认知进阶 · ZPD Lv.2",
+  "zpd_note": "无需数学公式基础，会玩石头剪刀布就能看懂 DeepMind 博弈研究",
+  "hook": "如果 A 能赢 B、B 能赢 C，那 A 就一定能赢 C 吗？从游戏天梯、大模型竞技场到沙漠蜥蜴，真实世界常常不是一把直尺，而是一只旋转的陀螺。",
+  "tldr": [
+    "绝大多数排行榜（游戏段位、电影打分、AI 盲测天梯）都暗藏一个前提：假设世界是一把「一维直尺」，只要 A 比 B 强、B 比 C 强，A 就必然压制 C。",
+    "但在真实博弈、自然演化与人类审美中，「石头剪刀布」式的循环克制无处不在。硬套一维打分不仅会严重算错胜率，还极易被「克隆体刷分」操纵。",
+    "DeepMind 发现真实博弈空间像一只「旋转陀螺」：菜鸟和宗师两端收窄，中间段位却横向鼓出大片循环克制。用 Nash Averaging 和 α-Rank 换一把尺子，才能看穿榜单背后的真相。"
+  ],
+  "cover": {
+    "src": "assets/cover-1200.webp",
+    "src_small": "assets/cover-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "一只彩绘旋转陀螺悬浮在弯成莫比乌斯三角环的黄铜直尺之上，周围环绕石头、折纸、新月刃与一只沙漠蜥蜴的杂志概念插画",
+    "caption": "当真实世界像一只旋转的陀螺，拿一根直尺去量，注定会在腰部失真。"
+  },
+  "figures": {
+    "spinning-top": {
+      "src": "assets/diagram-spinning-top.svg",
+      "title": "图解 01｜一维直尺 vs 旋转陀螺：为什么中间段位最容易「相生相克」？",
+      "caption": "传统 Elo 与 Bradley-Terry 模型把所有选手强行压在一根直线上（左）；DeepMind 发现真实复杂博弈更像一只旋转陀螺（右）——底端菜鸟和顶端宗师相对单调，中段却横向鼓出巨大的非传递克制环。",
+      "alt": "左侧一维直尺模型与右侧 DeepMind 旋转陀螺模型的结构对比图解"
+    },
+    "rps-triad": {
+      "src": "assets/diagram-rps-triad.svg",
+      "title": "图解 02｜跨越三个世界的「石头剪刀布」：自走棋 × 加州蜥蜴 × 审美盲测",
+      "caption": "环形克制并非数学家的文字游戏——它同时主宰着策略游戏的版本轮回、沙漠蜥蜴数百万年的基因平衡，以及群体盲测中看似荒诞的投票死循环。",
+      "alt": "自走棋克制环、加州侧斑蜥蜴橙蓝黄三态循环、审美盲测孔多塞循环的三栏对照图解"
+    }
+  },
+  "glossary": {
+    "传递性": {
+      "en": "Transitivity",
+      "short": "如果 A 强于 B，且 B 强于 C，那就必须推导出 A 强于 C。",
+      "detail": "就像比身高：小明比小红高，小红比小刚高，小明就肯定比小刚高。物理长度满足传递性，所以一把直尺足够排座次；但「谁克制谁」往往不满足传递性。"
+    },
+    "Bradley-Terry 模型": {
+      "en": "Bradley-Terry Model (1952)",
+      "short": "现代成对比较排行榜的数学底座，也是国际象棋 Elo 与 AI 竞技场天梯的核心原理。",
+      "detail": "它假设每位选手体内都有一个隐藏的「单一实力值」。只要用两人的实力差套进公式，就能唯一推算出彼此交手的胜率——代价是它天然容不下石头剪刀布。"
+    },
+    "克隆刷分漏洞": {
+      "en": "Clone / Redundancy Bias",
+      "short": "往评测池里塞进大量相似的「克隆对手」，就能把它们的克星人为抬成榜一。",
+      "detail": "比如石头剪刀布里本来三家平分秋色，但只要偷偷放进 9 个「剪刀」克隆体，按普通平均胜率算，石头立刻就会以碾压优势冲上第一。"
+    },
+    "Nash 均衡": {
+      "en": "Nash Equilibrium",
+      "short": "一种「谁单方面变招都占不到便宜」的稳定博弈配比。",
+      "detail": "在石头剪刀布里，各自以 1/3、1/3、1/3 的概率随机出招就是 Nash 均衡。只要对手守住这个配比，你不管改成全出石头还是多出布，长期胜率都不会提高一分。"
+    },
+    "Nash Averaging": {
+      "en": "Nash Averaging (Balduzzi et al., 2018)",
+      "short": "不按「人头」平分权重，而是按博弈均衡权重给考官加权打分，专治克隆刷分。",
+      "detail": "哪怕赛池里混进了 9 个一模一样的「剪刀」克隆体，Nash 均衡也会让它们 9 个合起来只分享 1/3 的总权重，彻底堵死靠刷题库凑样本抬高排名的漏洞。"
+    },
+    "α-Rank": {
+      "en": "α-Rank (Omidshafiei et al., 2019)",
+      "short": "把排行榜变成一场达尔文生态演化，看哪种策略在长期混战里占据的时间最久。",
+      "detail": "当游戏变成 4 人、8 人混战时，求 Nash 均衡不仅算不动，还会冒出一堆不唯一的解。α-Rank 构造一条演化马尔可夫链，算出每种策略的唯一稳态占比，既可计算又能看清生态全貌。"
+    },
+    "孔多塞循环": {
+      "en": "Condorcet Cycle",
+      "short": "每个人各自理性投票，合起来却投出「A 赢 B、B 赢 C、C 赢 A」的群体死循环。",
+      "detail": "由 18 世纪法国数学家孔多塞发现。只要评委看重的维度不同（比如画质、节奏、故事），哪怕每个人自己的排序毫无矛盾，两两多数决依然可能选不出唯一的冠军。"
+    }
+  },
+  "faq": [
+    {
+      "question": "为什么 Elo 或 Bradley-Terry 排行榜经常无法预测真实胜负？",
+      "answer": "因为 Elo 和 Bradley-Terry 模型都隐含「一维传递性」假设（A>B 且 B>C 则必然 A>C）。但在策略游戏、多维审美与复杂生态中，存在大量「石头剪刀布」式的非传递克制环，把立体对阵压成单一分数必然在中间段位严重失真。"
+    },
+    {
+      "question": "什么是排行榜的「克隆刷分漏洞」？Nash Averaging 如何解决它？",
+      "answer": "当评测池里被塞入大量相似或重复的「克隆对手」时，擅长击败这批克隆体的选手在普通平均胜率下会被人为抬成第一。Nash Averaging 先求出对手集合的 Nash 均衡出场比例并按均衡加权，让所有克隆体共享同一份权重，从而具备克隆不变性。"
+    },
+    {
+      "question": "为什么 8 人混战游戏要用 α-Rank 而不是直接求 Nash 均衡？",
+      "answer": "在多人非零和博弈中，求解 Nash 均衡不仅计算复杂度极高（PPAD 难题），而且均衡解通常不唯一。DeepMind 提出的 α-Rank 借助演化博弈马尔可夫链计算每种策略在长期生态中的稳态占比，结果唯一且在多人场景下高效可算。"
+    }
+  ],
+  "resources": [
+    {
+      "tier": "小白入门",
+      "title": "Why Winning in Rock-Paper-Scissors (and in Life) Isn't Everything",
+      "source": "Quanta Magazine",
+      "year": 2018,
+      "url": "https://www.quantamagazine.org/why-winning-in-rock-paper-scissors-and-in-life-isnt-everything-20180402/",
+      "summary": "极具故事感的杂志科普，带你从石头剪刀布出发，看懂为什么循环博弈里「追求稳赢」反而会输。"
+    },
+    {
+      "tier": "小白入门",
+      "title": "Mathematicians Roll Dice and Get Rock-Paper-Scissors",
+      "source": "Quanta Magazine",
+      "year": 2023,
+      "url": "https://www.quantamagazine.org/mathematicians-roll-dice-and-get-rock-paper-scissors-20230119/",
+      "summary": "连几颗看似普通的骰子都藏着「A 赢 B、B 赢 C、C 赢 A」的非传递魔术，颠覆日常直觉的入门好文。"
+    },
+    {
+      "tier": "进阶深挖",
+      "title": "Common side-blotched lizard（加州侧斑蜥蜴的石头剪刀布演化）",
+      "source": "Wikipedia",
+      "year": 2025,
+      "url": "https://en.wikipedia.org/wiki/Common_side-blotched_lizard",
+      "summary": "详细介绍橙喉、蓝喉、黄喉三种雄性蜥蜴的形态、求偶策略与六年周期演化观测。"
+    },
+    {
+      "tier": "进阶深挖",
+      "title": "Condorcet paradox（孔多塞悖论与群体投票循环）",
+      "source": "Wikipedia",
+      "year": 2025,
+      "url": "https://en.wikipedia.org/wiki/Condorcet_paradox",
+      "summary": "系统梳理为什么看似最公平的两两盲测投票，在群体偏好面前天然会撞上逻辑死环。"
+    },
+    {
+      "tier": "原始论文",
+      "title": "Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons",
+      "source": "Bradley & Terry · Biometrika",
+      "year": 1952,
+      "url": "https://doi.org/10.1093/biomet/39.3-4.324",
+      "summary": "现代两两比较打分模型的奠基之作，也是今天 Elo 和各类大模型竞技场排行榜背后的数学源头。"
+    },
+    {
+      "tier": "原始论文",
+      "title": "Re-evaluating Evaluation",
+      "source": "Balduzzi et al. (DeepMind) · NeurIPS",
+      "year": 2018,
+      "url": "https://arxiv.org/abs/1806.02643",
+      "summary": "系统剖析评测榜单中的「克隆偏差」与非传递失真，并提出具备克隆不变性的 Nash Averaging 评估法。"
+    },
+    {
+      "tier": "原始论文",
+      "title": "α-Rank: Multi-Agent Evaluation by Evolution",
+      "source": "Omidshafiei et al. (DeepMind) · Scientific Reports",
+      "year": 2019,
+      "url": "https://doi.org/10.1038/s41598-019-45619-9",
+      "summary": "引入演化博弈论与马尔可夫链稳态分布，让多人非零和复杂游戏的评估变得唯一且高效可算。"
+    },
+    {
+      "tier": "原始论文",
+      "title": "Real World Games Look Like Spinning Tops",
+      "source": "Czarnecki et al. (DeepMind) · NeurIPS",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2004.09468",
+      "summary": "横跨围棋、星际争霸等经典博弈，发现真实游戏的策略空间普遍长成「两端收窄、腰部鼓胀」的旋转陀螺。"
+    },
+    {
+      "tier": "原始论文",
+      "title": "The rock–paper–scissors game and the evolution of alternative male strategies",
+      "source": "Sinervo & Lively · Nature",
+      "year": 1996,
+      "url": "https://doi.org/10.1038/380240a0",
+      "summary": "野外生态学殿堂级论文，用多年实地追踪证明加州侧斑蜥蜴的三态基因循环正是活体石头剪刀布。"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "假如我们在石头剪刀布的评测池里，悄悄塞进 9 个一模一样的「剪刀」克隆体（池里共有 1 个石头、1 个布、9 个剪刀）。如果按传统「对所有对手的平均胜率」排名，谁会暴涨成榜单第一？",
+      "options": [
+        "布——因为剪刀多了，布可以趁乱偷分",
+        "石头——它靠狂刷 9 个剪刀克隆体，平均胜率暴涨到榜一",
+        "剪刀——因为人多势众，靠数量就能霸占第一",
+        "三者依然完全并列，不会受克隆体影响"
+      ],
+      "answer": 1,
+      "explanation": "按简单平均算，石头碰到 9 个剪刀全胜、只输给 1 个布，平均胜率飙升到约 85% 轻松登顶；而剪刀内部大量打平、还要输石头，反而掉到垫底！这正是传统平均胜率最致命的「克隆刷分漏洞」。而 Nash Averaging 会把 9 个剪刀克隆体合并分配总计 1/3 的均衡权重，让石头、剪刀、布重新恢复公平的平手。"
+    },
+    {
+      "question": "在一套传统 Elo / Bradley-Terry 排行榜里，实测 A 打 B 胜率 70%，B 打 C 胜率也是 70%。这套模型会预言「A 打 C」的胜率大概是多少？如果真实比赛里 A 打 C 反而只有 35% 胜率，说明什么？",
+      "options": [
+        "预言约 50%；实测 35% 说明样本量还不够大",
+        "预言正好等于 70%；实测 35% 说明 A 那天发挥失常",
+        "预言高于 70%（精确约 84.5%）；实测 35% 说明真实博弈打破了「传递性」假设",
+        "模型无法预测 A 打 C，必须两人实际交手过才能算"
+      ],
+      "answer": 2,
+      "explanation": "用小学算术就能验证：胜率 70% 对应 7:3 的赔率比。Bradley-Terry 模型按传递性把两次优势相乘：(7/3) × (7/3) = 49/9，换算回胜率就是 49 ÷ (49+9) ≈ 84.5%！一旦真实比赛里 C 反杀 A（A 胜率跌到 35%），就说明这根本不是一把直尺能排出来的世界，而是存在「相生相克」的非传递循环。"
+    },
+    {
+      "question": "像《金铲铲之战》/《云顶之弈》这样 8 人同场混战的自走棋，为什么不能直接套用二人博弈里的 Nash 均衡来打分，而 DeepMind 要专门发明 α-Rank？",
+      "options": [
+        "因为多人非零和博弈里，Nash 均衡既极难计算（算不动），又常常存在多个互相矛盾的解；α-Rank 用演化马尔可夫链能给出唯一且可计算的稳态权重",
+        "因为 Nash 均衡只能用在国际象棋，完全不能用在电子游戏里",
+        "因为 α-Rank 不需要记录任何胜负数据，光靠猜就能排名",
+        "因为 8 人游戏里不存在石头剪刀布克制，只需要简单算平均吃鸡率"
+      ],
+      "answer": 0,
+      "explanation": "在两人零和博弈里，Nash 均衡好算且所有均衡给的期望得分一致；可一旦扩展到 8 人混战的非零和博弈，找 Nash 均衡不仅计算复杂度爆炸（PPAD 难题），还会冒出一大堆不同的均衡，根本不知道该按哪一个打分。α-Rank 换了个思路：把策略放进达尔文生态里演化，算它们在马尔可夫链里的唯一稳态占比，一举解决「算不动」和「不唯一」两大痛点。"
+    }
+  ]
+}

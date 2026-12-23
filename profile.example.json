@@ -1,8 +1,10 @@
 {
   "_comment": "Auto-generated and incrementally updated by your AI agent during first-run interactive onboarding. Shown here for schema reference only — no manual editing required.",
-  "schema_version": "1.1",
-  "edition_name": "My Daily Cognitive Horizon",
-  "output_dir": "./issues",
+  "schema_version": "1.2",
+  "edition_name": "我的认知边界",
+  "site_config": "./site.json",
+  "content_dir": "./content/articles",
+  "output_dir": "./dist",
   "learning_log": "./learning-log.md",
   "schedule": {
     "publish_time": "09:00",
@@ -21,12 +23,12 @@
   },
   "learning_goals": {
     "deepen_domains": [
-      "Systems & Decision Theory",
-      "AI & Computing Intuition"
+      "博弈与决策",
+      "AI 与系统"
     ],
     "zero_foundation_tracks": [
       {
-        "domain": "Finance & Behavioral Economics",
+        "domain": "金融与行为决策",
         "starting_point": "Complete beginner, unsure where to start",
         "cadence": "30-day ramp: everyday analogies -> visual models -> real cases",
         "current_week": 1

@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""Daily publishing helper for Cognitive Horizon Local Reader.
+
+Subcommands:
+  scaffold  Create a new article folder with validated unique slug and template files.
+  validate  Check all (or one) article's required fields, links, assets, glossary, and optionally run build.py.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sys
+import urllib.parse
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any, Dict, List
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT_DIR = ROOT / "content" / "articles"
+SLUG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+BUILTIN_MICROLABS = {"clone-sim", "littles-law", "motion-rhythm", "roofline-sim", "mdl-sim"}
+
+REQUIRED_FIELDS = (
+    "issue",
+    "slug",
+    "title",
+    "subtitle",
+    "date",
+    "category",
+    "hook",
+    "tldr",
+    "cover",
+    "resources",
+    "quiz",
+)
+
+
+def validate_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
+def validate_article_dir(folder: Path) -> List[str]:
+    errors: List[str] = []
+    meta_path = folder / "article.json"
+    body_path = folder / "body.md"
+
+    if not meta_path.is_file():
+        return [f"{folder.name}: missing article.json"]
+    if not body_path.is_file():
+        return [f"{folder.name}: missing body.md"]
+
+    try:
+        meta: Dict[str, Any] = json.loads(meta_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{folder.name}: invalid JSON in article.json: {exc}"]
+
+    for field in REQUIRED_FIELDS:
+        val = meta.get(field)
+        if val is None or val == "" or val == []:
+            errors.append(f"{folder.name}: missing or empty required field '{field}'")
+
+    slug = meta.get("slug", "")
+    if slug != folder.name:
+        errors.append(
+            f"{folder.name}: slug '{slug}' does not match directory name '{folder.name}'"
+        )
+    if not SLUG_RE.match(slug):
+        errors.append(
+            f"{folder.name}: slug '{slug}' must match YYYY-MM-DD-kebab-case"
+        )
+
+    # Validate date
+    date_str = meta.get("date", "")
+    try:
+        datetime.date.fromisoformat(date_str)
+    except ValueError:
+        errors.append(f"{folder.name}: invalid ISO date '{date_str}'")
+
+    # Validate cover asset (supports WebP, AVIF, PNG, JPG, or crisp SVG)
+    cover = meta.get("cover", {})
+    cover_src = cover.get("src") if isinstance(cover, dict) else None
+    if not cover_src or not (folder / cover_src).is_file():
+        errors.append(f"{folder.name}: cover file not found ({cover_src})")
+    elif (folder / cover_src).stat().st_size == 0:
+        errors.append(f"{folder.name}: cover file is empty ({cover_src})")
+    cover_small = cover.get("src_small") if isinstance(cover, dict) else None
+    if cover_small and not (folder / cover_small).is_file():
+        errors.append(f"{folder.name}: cover src_small file not found ({cover_small})")
+
+    # Validate figure assets & SVG XML
+    figures = meta.get("figures", {})
+    if isinstance(figures, dict):
+        for key, fig in figures.items():
+            fsrc = fig.get("src", "")
+            fpath = folder / fsrc
+            if not fsrc or not fpath.is_file():
+                errors.append(f"{folder.name}: figure '{key}' file not found ({fsrc})")
+            elif fpath.suffix.lower() == ".svg":
+                try:
+                    ET.fromstring(fpath.read_text(encoding="utf-8"))
+                except ET.ParseError as exc:
+                    errors.append(f"{folder.name}: invalid SVG '{fsrc}': {exc}")
+
+    # Validate resources & reference URLs
+    resources = meta.get("resources", [])
+    if not isinstance(resources, list) or len(resources) == 0:
+        errors.append(f"{folder.name}: must include at least one reference resource")
+    else:
+        for idx, res in enumerate(resources, start=1):
+            url = res.get("url", "")
+            if not validate_url(url):
+                errors.append(
+                    f"{folder.name}: resource #{idx} has invalid URL '{url}'"
+                )
+            if not res.get("title") or not res.get("summary"):
+                errors.append(
+                    f"{folder.name}: resource #{idx} missing title or summary"
+                )
+
+    # Validate quiz
+    quiz = meta.get("quiz", [])
+    if not isinstance(quiz, list) or len(quiz) < 1:
+        errors.append(f"{folder.name}: quiz must contain at least 1 question")
+    else:
+        for idx, q in enumerate(quiz, start=1):
+            opts = q.get("options", [])
+            ans = q.get("answer")
+            if not isinstance(opts, list) or len(opts) < 2:
+                errors.append(f"{folder.name}: quiz #{idx} needs at least 2 options")
+            elif not isinstance(ans, int) or not (0 <= ans < len(opts)):
+                errors.append(f"{folder.name}: quiz #{idx} answer index out of range")
+            if not q.get("explanation"):
+                errors.append(f"{folder.name}: quiz #{idx} missing explanation")
+
+    # Validate body references (glossary, figures, microlabs)
+    body = body_path.read_text(encoding="utf-8")
+    glossary = meta.get("glossary", {})
+    for match in re.finditer(r"\[\[([^\]]+)\]\]", body):
+        raw = match.group(1).strip()
+        key = raw.split("|", 1)[0].strip()
+        if key not in glossary:
+            errors.append(
+                f"{folder.name}: body references glossary term '[[{raw}]]' not defined in article.json"
+            )
+    for match in re.finditer(r"::figure\[([^\]]+)\]", body):
+        fkey = match.group(1).strip()
+        if fkey not in figures:
+            errors.append(
+                f"{folder.name}: body references '::figure[{fkey}]' not defined in article.json"
+            )
+    custom_labs = meta.get("microlabs", {}) if isinstance(meta.get("microlabs"), dict) else {}
+    for match in re.finditer(r"::microlab\[([^\]]+)\]", body):
+        lkey = match.group(1).strip()
+        if lkey not in BUILTIN_MICROLABS and lkey not in custom_labs:
+            errors.append(
+                f"{folder.name}: body references '::microlab[{lkey}]' not built-in or defined in article.json['microlabs']"
+            )
+
+    return errors
+
+
+def next_issue_number() -> int:
+    highest = 0
+    if CONTENT_DIR.is_dir():
+        for folder in CONTENT_DIR.iterdir():
+            meta_file = folder / "article.json"
+            if meta_file.is_file():
+                try:
+                    data = json.loads(meta_file.read_text(encoding="utf-8"))
+                    highest = max(highest, int(data.get("issue", 0)))
+                except Exception:
+                    pass
+    return highest + 1
+
+
+def cmd_scaffold(args: argparse.Namespace) -> int:
+    slug = args.slug.strip()
+    if not SLUG_RE.match(slug):
+        print(
+            f"[error] Slug '{slug}' must follow YYYY-MM-DD-kebab-case (e.g. 2026-12-24-cognitive-bias).",
+            file=sys.stderr,
+        )
+        return 1
+
+    target = CONTENT_DIR / slug
+    if target.exists():
+        print(f"[error] Slug '{slug}' already exists at {target}", file=sys.stderr)
+        return 1
+
+    date_str = slug[:10]
+    try:
+        datetime.date.fromisoformat(date_str)
+    except ValueError:
+        print(f"[error] Slug prefix '{date_str}' is not a valid date.", file=sys.stderr)
+        return 1
+
+    issue_num = next_issue_number()
+    (target / "assets").mkdir(parents=True, exist_ok=False)
+
+    template_meta = {
+        "issue": issue_num,
+        "slug": slug,
+        "title": args.title,
+        "subtitle": args.subtitle or "一句副标题补充核心反直觉问题",
+        "date": date_str,
+        "category": args.category,
+        "tags": ["认知扩展"],
+        "reading_time": "auto",
+        "zpd_level": "认知进阶 · ZPD Lv.2",
+        "zpd_note": "按主题深度自然讲透的跨学科入门长文",
+        "hook": "用一两句吊胃口的反直觉问题吸引读者点开。",
+        "tldr": [
+            "核心结论 1（大白话）",
+            "核心结论 2（机制解释）",
+            "核心结论 3（可带走的思维工具）",
+        ],
+        "cover": {
+            "src": "assets/cover.svg",
+            "width": 1200,
+            "height": 675,
+            "alt": "封面概念插画描述",
+            "caption": "封面图注说明",
+        },
+        "figures": {},
+        "microlabs": {},
+        "glossary": {
+            "示例概念": {
+                "en": "Example Term",
+                "short": "一句话大白话定义。",
+                "detail": "用一个生活例子把概念讲透。",
+            }
+        },
+        "faq": [
+            {
+                "question": "核心反直觉问题是什么？",
+                "answer": "用两三句精准可引用的话直接作答。",
+            }
+        ],
+        "resources": [
+            {
+                "tier": "原始论文",
+                "title": "请替换为真实核实过的来源标题",
+                "source": "期刊或媒体名",
+                "year": int(date_str[:4]),
+                "url": "https://example.org/replace-with-verified-url",
+                "summary": "一句话说明为什么值得读。",
+            }
+        ],
+        "quiz": [
+            {
+                "question": "第 1 题题干",
+                "options": ["选项 A", "选项 B", "选项 C"],
+                "answer": 0,
+                "explanation": "通俗原理解析。",
+            }
+        ],
+    }
+
+    (target / "article.json").write_text(
+        json.dumps(template_meta, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (target / "body.md").write_text(
+        "从这里开始用生活故事开场，引用词条请使用 [[示例概念]]。\n\n## 一、核心反直觉\n\n正文内容……\n",
+        encoding="utf-8",
+    )
+    print(f"[ok] Created Issue #{issue_num:03d} scaffold at {target}")
+    print("Next steps:")
+    print(f"  1. Add cover image (WebP/AVIF/SVG) and SVG diagrams to {target / 'assets'}")
+    print(f"  2. Edit {target / 'article.json'} and {target / 'body.md'}")
+    print(f"  3. Run: python3 scripts/new_article.py validate --slug {slug} --build")
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    if not CONTENT_DIR.is_dir():
+        print("[error] content/articles directory not found.", file=sys.stderr)
+        return 1
+
+    if args.slug:
+        folders = [CONTENT_DIR / args.slug]
+        if not folders[0].is_dir():
+            print(f"[error] Article folder not found: {folders[0]}", file=sys.stderr)
+            return 1
+    else:
+        folders = sorted(
+            p for p in CONTENT_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")
+        )
+
+    all_errors: List[str] = []
+    seen_slugs = set()
+    for folder in folders:
+        errs = validate_article_dir(folder)
+        all_errors.extend(errs)
+        meta_path = folder / "article.json"
+        if meta_path.is_file():
+            try:
+                slug = json.loads(meta_path.read_text(encoding="utf-8")).get("slug")
+                if slug in seen_slugs:
+                    all_errors.append(f"Duplicate slug detected: {slug}")
+                seen_slugs.add(slug)
+            except Exception:
+                pass
+
+    if all_errors:
+        print("[fail] Validation failed:", file=sys.stderr)
+        for err in all_errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print(f"[ok] Validated {len(folders)} article(s) with 0 errors.")
+
+    if args.build:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build as site_builder
+
+        out_dir = Path(args.output_dir).resolve() if args.output_dir else site_builder.DIST_DIR
+        result = site_builder.build_site(output_dir=out_dir)
+        print(
+            f"[ok] Built {result['articles']} article(s) into {result['output_dir']}"
+        )
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Daily article scaffold, validator, and build trigger for Cognitive Horizon Local Reader"
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_scaffold = sub.add_parser("scaffold", help="Create a new daily article directory")
+    p_scaffold.add_argument("--slug", required=True, help="YYYY-MM-DD-kebab-slug")
+    p_scaffold.add_argument("--title", required=True, help="Article title")
+    p_scaffold.add_argument("--subtitle", default="", help="Optional subtitle")
+    p_scaffold.add_argument(
+        "--category",
+        default="博弈与决策",
+        help="Article category (e.g. 博弈与决策 / AI 与系统 / 视觉与心理 / 跨界思维)",
+    )
+    p_scaffold.set_defaults(func=cmd_scaffold)
+
+    p_val = sub.add_parser(
+        "validate", help="Validate article metadata, links, assets, and optionally build"
+    )
+    p_val.add_argument("--slug", default="", help="Validate a single slug (default: all)")
+    p_val.add_argument(
+        "--build",
+        action="store_true",
+        help="Run scripts/build.py automatically after passing validation",
+    )
+    p_val.add_argument(
+        "--output-dir",
+        default="",
+        help="Optional custom build output directory (default: ./dist)",
+    )
+    p_val.set_defaults(func=cmd_validate)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
