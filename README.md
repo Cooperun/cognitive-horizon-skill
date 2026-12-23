@@ -2,7 +2,7 @@
 
 > **过去我们用 AI 寻找答案，现在让 AI 帮你打破「不知道自己不知道」的盲区——每天早 9 点，给自己一次必然的知识偶遇。**
 >
-> *A zero-config, privacy-first Agent Skill that pairs your local AI workflow with a daily 8-minute cross-disciplinary learning brief (70% focused depth + 30% serendipitous cross-domain discovery).*
+> *A zero-config, privacy-first Agent Skill that pairs your local AI workflow with a daily, depth-adaptive cross-disciplinary learning brief (70% focused depth + 30% serendipitous cross-domain discovery).*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-read.byronkit.com-0071E3)](https://read.byronkit.com)
@@ -67,7 +67,7 @@
 
 推荐算法只会不断投喂你已经知道的观点，而学术论文和厚重教材又让人望而却步。**Cognitive Horizon（认知边界）** 基于维果茨基的 **最近发展区（ZPD, Zone of Proximal Development）** 理念，结合 **70% 主线深化 + 30% 跨界惊喜偶遇** 的黄金配比，让你本地的 AI Agent 每天自动为你生成一篇：
 
-- **零门槛读得懂**：用生活故事与视觉类比讲透底层原理（约 8 分钟读完）；
+- **零门槛读得懂**：用生活故事与视觉类比讲透底层原理，不设硬性篇幅限制，按主题深度自然讲透；
 - **行间虚线词条**：轻点陌生术语即刻弹出大白话比喻卡片，不跳页、不打断阅读心流；
 - **可亲手把玩**：内嵌 1 个原生交互微实验（滑块/开关直观看穿反直觉机制）；
 - **读完验真懂**：文末附 3 道情境选择题与可一键复制的学习反馈，贴回给 AI 自动调难；

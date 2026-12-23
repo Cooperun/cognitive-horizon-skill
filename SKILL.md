@@ -5,7 +5,7 @@ description: Privacy-first local & desktop AI cognitive expansion skill with zer
 
 # Cognitive Horizon — Local Daily Cognitive Brief Skill
 
-Turn your local AI agent into a **zero-config, privacy-first daily cognitive curator** that breaks through the *"don't know what you don't know"* blind spot — delivering one 8-minute illustrated local brief every morning tailored to your **Zone of Proximal Development (ZPD)**.
+Turn your local AI agent into a **zero-config, privacy-first daily cognitive curator** that breaks through the *"don't know what you don't know"* blind spot — delivering one illustrated, depth-adaptive local brief every morning tailored to your **Zone of Proximal Development (ZPD)**.
 
 ---
 
@@ -69,7 +69,8 @@ Select **one** fresh topic per issue:
 ## Phase 3: Verified Research, Interactive Micro-Lab & Local Output
 
 1. **Mandatory Live Source Verification**: Verify every cited paper, DOI, book, and explainer online before citing (**zero fabricated URLs/DOIs**). Include 5–8 verified links tagged `Intro` / `Deep Dive` / `Paper`.
-2. **Story-First Editorial Brief (~2,000–3,000 Chinese chars or ~1,200–1,800 English words)**:
+2. **Story-First Editorial Brief (Adaptive Length — Depth Over Arbitrary Limits)**:
+   - **Adaptive-to-Topic Depth Principle**: Do **not** impose a hard word-count or minute cap. Keep light, self-contained concepts crisp and punchy (never pad with filler just to hit a quota), and expand deep, multi-layered principles thoroughly (never truncate key reasoning just to squeeze under a ceiling). Dynamically estimate `{{READING_TIME}}` from the finished brief's actual length (~400 Chinese chars/min or ~220 English words/min);
    - Open with a vivid counter-intuitive everyday scene + a **30-second TL;DR** (3 crisp bullets);
    - Include at least 1 comparison table, 5–8 clickable inline plain-language glossary terms, and 1–2 crisp inline SVG diagrams (light/dark friendly, zero overlapping text).
 3. **1 Zero-Dependency Interactive Micro-Lab**: Embed one self-contained HTML/CSS/JS/SVG experiment directly demonstrating the article's core intuition (sliders/toggles, touch-friendly on 390px mobile, static conclusion note in `@media print`).
@@ -91,7 +92,7 @@ When generating `index.html` for a local single-issue morning brief, **read `./t
 
 ### 1. Required Template Slots (`templates/article.template.html`)
 Fill every `{{PLACEHOLDER}}` cleanly (zero unreplaced `{{...}}` tokens in the final output):
-- Header & meta: `{{EDITION_NAME}}`, `{{ISSUE_BADGE}}` (e.g. `ISSUE #001`), `{{CATEGORY}}`, `{{DATE}}`, `{{READING_TIME}}`, `{{TITLE}}`, `{{SUBTITLE}}`
+- Header & meta: `{{EDITION_NAME}}`, `{{ISSUE_BADGE}}` (e.g. `ISSUE #001`), `{{CATEGORY}}`, `{{DATE}}`, `{{READING_TIME}}` (dynamically estimated from actual finished length), `{{TITLE}}`, `{{SUBTITLE}}`
 - 30-second summary: `{{TLDR_ITEMS}}` (3 crisp `<li>...</li>` bullets)
 - Main 680px prose: `{{BODY_HTML}}` (clean semantic `<h2>`, `<h3>`, `<p>`, `<blockquote>`, `.ch-callout`, `.ch-table-wrap > table`, inline `.ch-term` buttons, and `.ch-diagram` SVGs)
 - Interactive micro-lab: `{{MICROLAB_HTML}}` + concise business logic `{{MICROLAB_JS}}`

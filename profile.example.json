@@ -7,7 +7,8 @@
   "schedule": {
     "publish_time": "09:00",
     "timezone": "Asia/Shanghai",
-    "daily_minutes": 8
+    "length_policy": "adaptive_to_topic",
+    "length_note": "No hard minute or word-count cap: keep light concepts concise without padding, expand deep topics naturally until crystal clear, and dynamically estimate reading time from actual length."
   },
   "reader_profile": {
     "language": "zh-CN",
