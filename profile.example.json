@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "edition_name": "My Daily Cognitive Horizon",
+  "output_dir": "./issues",
+  "learning_log": "./learning-log.md",
+  "schedule": {
+    "publish_time": "09:00",
+    "timezone": "Asia/Shanghai",
+    "daily_minutes": 8
+  },
+  "reader_profile": {
+    "language": "zh-CN",
+    "background": "Curious builder who enjoys clear intuition, everyday metaphors, and visual diagrams",
+    "reading_tone": "Magazine storytelling, minimal formulas, verified primary sources",
+    "curation_ratio": {
+      "mainline_percent": 70,
+      "serendipity_percent": 30
+    }
+  },
+  "learning_goals": {
+    "deepen_domains": [
+      "Systems & Decision Theory",
+      "AI & Computing Intuition"
+    ],
+    "zero_foundation_tracks": [
+      {
+        "domain": "Finance & Behavioral Economics",
+        "starting_point": "Complete beginner, unsure where to start",
+        "cadence": "30-day ramp: everyday analogies -> visual models -> real cases",
+        "current_week": 1
+      }
+    ]
+  },
+  "local_radar": {
+    "enabled": true,
+    "scan_policy": "read_only_titles_and_readme_only",
+    "allowlist": [
+      "./notes/reading-topics/",
+      "./workspace/*/README.md"
+    ],
+    "denylist": [
+      "**/.env*",
+      "**/*secret*",
+      "**/*token*",
+      "**/*.pem",
+      "**/*.key",
+      "~/.ssh/**",
+      "~/.aws/**",
+      "./private/**"
+    ],
+    "sanitization_rules": {
+      "max_abstract_concepts": 5,
+      "strip_project_names": true,
+      "strip_file_paths": true,
+      "strip_verbatim_quotes": true,
+      "never_upload_local_context": true
+    }
+  }
+}
