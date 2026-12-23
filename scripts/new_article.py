@@ -23,6 +23,7 @@ CONTENT_DIR = ROOT / "content" / "articles"
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 BUILTIN_MICROLABS = {"clone-sim", "littles-law", "motion-rhythm", "roofline-sim", "mdl-sim"}
+RASTER_COVER_EXTS = {".webp", ".avif", ".png", ".jpg", ".jpeg"}
 
 REQUIRED_FIELDS = (
     "issue",
@@ -33,7 +34,6 @@ REQUIRED_FIELDS = (
     "category",
     "hook",
     "tldr",
-    "cover",
     "resources",
     "quiz",
 )
@@ -81,16 +81,42 @@ def validate_article_dir(folder: Path) -> List[str]:
     except ValueError:
         errors.append(f"{folder.name}: invalid ISO date '{date_str}'")
 
-    # Validate cover asset (supports WebP, AVIF, PNG, JPG, or crisp SVG)
-    cover = meta.get("cover", {})
-    cover_src = cover.get("src") if isinstance(cover, dict) else None
-    if not cover_src or not (folder / cover_src).is_file():
-        errors.append(f"{folder.name}: cover file not found ({cover_src})")
-    elif (folder / cover_src).stat().st_size == 0:
-        errors.append(f"{folder.name}: cover file is empty ({cover_src})")
-    cover_small = cover.get("src_small") if isinstance(cover, dict) else None
-    if cover_small and not (folder / cover_small).is_file():
-        errors.append(f"{folder.name}: cover src_small file not found ({cover_small})")
+    # Validate optional cover asset (raster only; strictly reject hand-drawn .svg covers!)
+    cover = meta.get("cover")
+    if cover is not None and cover != {}:
+        if not isinstance(cover, dict):
+            errors.append(f"{folder.name}: cover must be an object or null")
+        else:
+            cover_src = str(cover.get("src") or "").strip()
+            if cover_src:
+                cpath = folder / cover_src
+                if cpath.suffix.lower() == ".svg":
+                    errors.append(
+                        f"{folder.name}: SVG is not allowed for cover.src ('{cover_src}'); use a real raster image (.webp/.avif/.png/.jpg) or omit cover (cover: null) for pure-typography mode"
+                    )
+                elif cpath.suffix.lower() not in RASTER_COVER_EXTS:
+                    errors.append(
+                        f"{folder.name}: unsupported cover format '{cover_src}'; use .webp/.avif/.png/.jpg or omit cover"
+                    )
+                elif not cpath.is_file():
+                    errors.append(f"{folder.name}: cover file not found ({cover_src})")
+                elif cpath.stat().st_size == 0:
+                    errors.append(f"{folder.name}: cover file is empty ({cover_src})")
+            cover_small = str(cover.get("src_small") or "").strip()
+            if cover_small:
+                spath = folder / cover_small
+                if spath.suffix.lower() == ".svg":
+                    errors.append(
+                        f"{folder.name}: SVG is not allowed for cover.src_small ('{cover_small}')"
+                    )
+                elif spath.suffix.lower() not in RASTER_COVER_EXTS:
+                    errors.append(
+                        f"{folder.name}: unsupported cover.src_small format '{cover_small}'; use .webp/.avif/.png/.jpg"
+                    )
+                elif not spath.is_file():
+                    errors.append(f"{folder.name}: cover src_small file not found ({cover_small})")
+                elif spath.stat().st_size == 0:
+                    errors.append(f"{folder.name}: cover src_small file is empty ({cover_small})")
 
     # Validate figure assets & SVG XML
     figures = meta.get("figures", {})
@@ -164,10 +190,10 @@ def validate_article_dir(folder: Path) -> List[str]:
     return errors
 
 
-def next_issue_number() -> int:
+def next_issue_number(articles_dir: Path = CONTENT_DIR) -> int:
     highest = 0
-    if CONTENT_DIR.is_dir():
-        for folder in CONTENT_DIR.iterdir():
+    if articles_dir.is_dir():
+        for folder in articles_dir.iterdir():
             meta_file = folder / "article.json"
             if meta_file.is_file():
                 try:
@@ -179,6 +205,8 @@ def next_issue_number() -> int:
 
 
 def cmd_scaffold(args: argparse.Namespace) -> int:
+    articles_dir = Path(args.articles_dir).resolve() if args.articles_dir else CONTENT_DIR
+    articles_dir.mkdir(parents=True, exist_ok=True)
     slug = args.slug.strip()
     if not SLUG_RE.match(slug):
         print(
@@ -187,7 +215,7 @@ def cmd_scaffold(args: argparse.Namespace) -> int:
         )
         return 1
 
-    target = CONTENT_DIR / slug
+    target = articles_dir / slug
     if target.exists():
         print(f"[error] Slug '{slug}' already exists at {target}", file=sys.stderr)
         return 1
@@ -199,7 +227,7 @@ def cmd_scaffold(args: argparse.Namespace) -> int:
         print(f"[error] Slug prefix '{date_str}' is not a valid date.", file=sys.stderr)
         return 1
 
-    issue_num = next_issue_number()
+    issue_num = next_issue_number(articles_dir)
     (target / "assets").mkdir(parents=True, exist_ok=False)
 
     template_meta = {
@@ -219,13 +247,7 @@ def cmd_scaffold(args: argparse.Namespace) -> int:
             "核心结论 2（机制解释）",
             "核心结论 3（可带走的思维工具）",
         ],
-        "cover": {
-            "src": "assets/cover.svg",
-            "width": 1200,
-            "height": 675,
-            "alt": "封面概念插画描述",
-            "caption": "封面图注说明",
-        },
+        "cover": None,
         "figures": {},
         "microlabs": {},
         "glossary": {
@@ -271,25 +293,26 @@ def cmd_scaffold(args: argparse.Namespace) -> int:
     )
     print(f"[ok] Created Issue #{issue_num:03d} scaffold at {target}")
     print("Next steps:")
-    print(f"  1. Add cover image (WebP/AVIF/SVG) and SVG diagrams to {target / 'assets'}")
-    print(f"  2. Edit {target / 'article.json'} and {target / 'body.md'}")
+    print(f"  1. Optional cover: add a real raster image (.webp/.png/.jpg) or keep cover: null for pure-typography mode (never use .svg for cover)")
+    print(f"  2. Add inline conceptual SVG diagrams to {target / 'assets'} and edit article.json & body.md")
     print(f"  3. Run: python3 scripts/new_article.py validate --slug {slug} --build")
     return 0
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
-    if not CONTENT_DIR.is_dir():
-        print("[error] content/articles directory not found.", file=sys.stderr)
+    articles_dir = Path(args.articles_dir).resolve() if args.articles_dir else CONTENT_DIR
+    if not articles_dir.is_dir():
+        print(f"[error] articles directory not found: {articles_dir}", file=sys.stderr)
         return 1
 
     if args.slug:
-        folders = [CONTENT_DIR / args.slug]
+        folders = [articles_dir / args.slug]
         if not folders[0].is_dir():
             print(f"[error] Article folder not found: {folders[0]}", file=sys.stderr)
             return 1
     else:
         folders = sorted(
-            p for p in CONTENT_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")
+            p for p in articles_dir.iterdir() if p.is_dir() and not p.name.startswith(".")
         )
 
     all_errors: List[str] = []
@@ -320,7 +343,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
         import build as site_builder
 
         out_dir = Path(args.output_dir).resolve() if args.output_dir else site_builder.DIST_DIR
-        result = site_builder.build_site(output_dir=out_dir)
+        result = site_builder.build_site(output_dir=out_dir, articles_dir=articles_dir)
         print(
             f"[ok] Built {result['articles']} article(s) into {result['output_dir']}"
         )
@@ -342,6 +365,11 @@ def main() -> int:
         default="博弈与决策",
         help="Article category (e.g. 博弈与决策 / AI 与系统 / 视觉与心理 / 跨界思维)",
     )
+    p_scaffold.add_argument(
+        "--articles-dir",
+        default="",
+        help="Optional custom articles directory (default: ./content/articles)",
+    )
     p_scaffold.set_defaults(func=cmd_scaffold)
 
     p_val = sub.add_parser(
@@ -357,6 +385,11 @@ def main() -> int:
         "--output-dir",
         default="",
         help="Optional custom build output directory (default: ./dist)",
+    )
+    p_val.add_argument(
+        "--articles-dir",
+        default="",
+        help="Optional custom articles directory (default: ./content/articles)",
     )
     p_val.set_defaults(func=cmd_validate)
 

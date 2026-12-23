@@ -172,6 +172,14 @@
     }
   });
 
+  document.addEventListener("click", (event) => {
+    if (!activeCard) return;
+    const target = event.target;
+    if (activeCard.contains(target)) return;
+    if (target && target.closest && target.closest(".glossary-term")) return;
+    closeGlossary();
+  });
+
   /* Print Morning Newspaper Button */
   document.querySelectorAll("[data-print-article]").forEach((btn) => {
     btn.addEventListener("click", () => window.print());

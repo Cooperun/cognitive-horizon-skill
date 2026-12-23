@@ -36,7 +36,8 @@
 
 - **首页轻量化，打开一屏见文章**：砍掉一切重型宣传模块，只保留极简毛玻璃顶栏、克制的个人刊头（已收录期数 / 覆盖领域 / 阅读最新一期）+ 滑动分段分类筛选 + `1 大主推 + 2×2` 苹果画廊卡片；
 - **文章页 100% 旗舰原汁原味**：毛玻璃顶栏与丝滑阅读进度条、宽屏静谧悬浮目录（Scroll Spy）、`680px` 舒适单栏排版、亮/暗双主题一键切换、行间虚线词条轻点展开大白话卡片、双主题内联中文 SVG 图解、原生交互微实验框架（内置创刊示范实验并支持 AI 扩展新实验）、随堂三题前置与一键复制学习反馈、文末上一篇/下一篇继续阅读，以及精致的 A4 早报打印版；
-- **内置 1 篇完整创刊示范文章**：仓库自带 `content/articles/2026-12-23-why-rankings-lie/`（含双尺寸 AVIF/WebP 封面、2 张中文内联 SVG 图解与「克隆体操控实时模拟器」），克隆后立刻体验成品效果！
+- **100% 干净起步，范例隔离不污染**：用户的 `content/articles/` 默认为空，从你的专属 **Issue #001** 干净开始；完整创刊示范文章隔离存放在只读参考目录 `examples/sample-article/`（仅作格式范例，绝不混入你的个人站！）；
+- **封面宁缺毋滥，优雅纯排版兜底**：有生图工具或高清 CC 配图时呈现完整图文大卡；无图时自动切换为出版物级纯排版杂志卡片与无封面文章页，绝不硬画丑 SVG 或塞灰色占位框！
 
 ---
 
@@ -59,12 +60,12 @@
 **不需要手改任何 JSON，也不需要折腾前端环境！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor**，或国内主流智能体（如 **Trae / WorkBuddy / 豆包工作 / OpenClaw / Qoder / Kimi** 等任何支持 `SKILL.md` 或记忆体系的 AI 助手）：
 
 ```text
-请帮我克隆开源模板仓库 https://github.com/Cooperun/cognitive-horizon-skill（内置 SKILL.md、纯 Python 3 静态站引擎 scripts/build.py、轻量化个人杂志首页与旗舰文章阅读器模板 templates/，以及 1 篇创刊示范文章）。
+请帮我克隆开源模板仓库 https://github.com/Cooperun/cognitive-horizon-skill（内置 SKILL.md、纯 Python 3 静态站引擎 scripts/build.py、轻量化个人杂志首页与旗舰文章阅读器模板 templates/，以及只读参考范例 examples/sample-article/）。
 
-克隆完成后，请严格按 SKILL.md 进入首次交互式初始化，不要让我手动复制或编辑任何 JSON 文件：
+克隆完成后，请严格按 SKILL.md 进入首次交互式初始化，不要让我手动复制或编辑任何 JSON 文件，也严禁把 examples/sample-article/ 复制或发布到我的 content/articles/：
 1. 先用简短的一句话向我确认：是否允许你以只读方式自动扫描我近期的本地 AI 会话主题（以及可选的工作区 README / 笔记标题），并严格遵守隐私黑名单（绝不读取 .env、密钥、~/.ssh、密码或我排除的私密目录）；
 2. 顺便问我有没有「想学但完全不知从何入手」的零基础新领域、希望个人阅读站叫什么名字（默认「我的认知边界」），以及习惯每天几点看（默认早 09:00）；
-3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏，自动生成 profile.json 并更新 site.json，按「70% 主线深化 + 30% 跨界偶遇、不设硬性篇幅限制」在 content/articles/ 下写入我的第一篇专属文章（含行间 [[词条]]、双主题 SVG 图解、1 个原生交互微实验、3 题随堂自测与核实来源），运行 python3 scripts/new_article.py validate --build 编译出多期本地个人阅读站 dist/，并告诉我如何用 python3 -m http.server -d dist 8787 在浏览器打开阅读，最后问我是否需要配置每天早 9 点自动运行。
+3. 等我回复确认后，请自动完成只读扫描与本地概念脱敏，自动生成 profile.json 并更新 site.json，按「70% 主线深化 + 30% 跨界偶遇、不设硬性篇幅限制」在 content/articles/ 下写入我的专属第 1 期文章（封面严格遵守生图/合法实拍/无图则留白纯排版原则，严禁手写 SVG 当封面；正文含行间 [[词条]]、双主题 SVG 原理图解、1 个原生交互微实验、3 题随堂自测与核实来源），运行 python3 scripts/new_article.py validate --build 编译出本地个人阅读站 dist/，并告诉我如何用 python3 -m http.server -d dist 8787 在浏览器打开阅读，最后问我是否需要配置每天早 9 点自动运行。
 ```
 
 ---
@@ -77,8 +78,11 @@
 git clone https://github.com/Cooperun/cognitive-horizon-skill.git
 cd cognitive-horizon-skill
 
-# 校验创刊示范文章 + 0.1 秒纯 Python 编译多期阅读站到 dist/
+# 方式 A：直接验证并编译干净起步的个人站（从你的 Issue #001 开始）
 python3 scripts/new_article.py validate --build
+
+# 方式 B：或想先预览参考范例（复制到临时目录，绝不污染你的 content/articles/）：
+# mkdir -p /tmp/ch-demo && cp -R examples/sample-article /tmp/ch-demo/2026-12-23-why-rankings-lie && python3 scripts/build.py --articles-dir /tmp/ch-demo --output-dir /tmp/ch-preview
 
 # 启动本地静态预览服务器，浏览器打开 http://127.0.0.1:8787/
 python3 -m http.server -d dist 8787
@@ -117,8 +121,9 @@ python3 -m http.server -d dist 8787
 
 ```text
 cognitive-horizon-skill/
+├── LICENSE                         # MIT 开源协议
 ├── SKILL.md                        # AI 智能体全流程工作规范（Phase 0 交互初始化 → 采编 → 一键构建）
-├── site.json                       # 个人阅读站标题、副标与默认分类配置
+├── site.json                       # 个人阅读站站名（name / short_name）、副标（tagline）与默认分类配置
 ├── profile.example.json            # 认知画像结构参考（由 AI 自动生成与维护，无需手改）
 ├── scripts/
 │   ├── build.py                    # 零依赖 Python 3 静态站构建引擎（输出至 dist/）
@@ -126,9 +131,12 @@ cognitive-horizon-skill/
 ├── templates/
 │   ├── styles.css                  # 轻量化个人杂志首页 + 旗舰双主题文章阅读器 + A4 打印样式
 │   └── app.js                      # 亮/暗切换、目录 Scroll Spy、划词卡片、交互微实验、随堂小测与分段筛选
-└── content/
-    └── articles/
-        └── 2026-12-23-why-rankings-lie/  # 内置创刊示范文章（含双尺寸封面、2 张 SVG 图解与交互实验）
+├── content/
+│   └── articles/                   # 你的专属文章目录（默认干净为空，从 Issue #001 开始）
+├── examples/
+│   └── sample-article/             # 只读格式参考范例（不参与构建，严禁混入用户站点）
+└── docs/
+    └── images/                     # README 效果展示截图
 ```
 
 ---

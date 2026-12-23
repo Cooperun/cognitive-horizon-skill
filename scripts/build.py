@@ -267,8 +267,24 @@ def minify_html(doc: str) -> str:
 
 
 # ============================================================================
-# Cover Image + AVIF/WebP <picture> + Inline 24px Base64 LQIP (with clean SVG fallback)
+# Cover Image + AVIF/WebP <picture> + Inline 24px Base64 LQIP (Raster Only; Graceful No-Cover)
 # ============================================================================
+RASTER_COVER_EXTS = {".webp", ".avif", ".png", ".jpg", ".jpeg"}
+
+
+def has_valid_cover(article: Dict[str, Any], article_dir: Path) -> bool:
+    cover = article.get("cover")
+    if not isinstance(cover, dict):
+        return False
+    src_rel = str(cover.get("src") or "").strip()
+    if not src_rel:
+        return False
+    p = article_dir / src_rel
+    if not p.is_file() or p.stat().st_size == 0:
+        return False
+    return p.suffix.lower() in RASTER_COVER_EXTS
+
+
 def read_lqip_b64(article_dir: Path) -> str:
     lqip_path = article_dir / "assets" / "cover-lqip.b64"
     if lqip_path.is_file():
@@ -290,20 +306,22 @@ def render_cover_picture(
     sizes: str,
     lcp: bool = True,
 ) -> str:
-    cover = article.get("cover", {})
-    src_rel = cover.get("src", "")
-    if not src_rel or not (article_dir / src_rel).is_file():
-        return (
-            '<div class="lqip-frame is-loaded" style="display:flex;align-items:center;justify-content:center;padding:24px;'
-            'background:linear-gradient(135deg,var(--accent-soft),var(--surface-soft))">'
-            f'<span style="font-weight:700;color:var(--accent-ink);font-size:1.1rem">{esc(article["category"])}</span></div>'
-        )
+    if not has_valid_cover(article, article_dir):
+        return ""
 
+    cover = article["cover"]
+    src_rel = cover["src"]
     lqip_b64 = read_lqip_b64(article_dir)
     a640, a1200 = get_avif_sources(article_dir)
 
     img_large = f"{prefix}{src_rel}"
-    img_small = f"{prefix}{cover['src_small']}" if cover.get("src_small") and (article_dir / cover["src_small"]).is_file() else ""
+    small_rel = str(cover.get("src_small") or "").strip()
+    small_path = article_dir / small_rel if small_rel else None
+    img_small = (
+        f"{prefix}{small_rel}"
+        if small_path and small_path.is_file() and small_path.suffix.lower() in RASTER_COVER_EXTS
+        else ""
+    )
     w = int(cover.get("width", 1200))
     h = int(cover.get("height", 675))
 
@@ -312,7 +330,7 @@ def render_cover_picture(
         source_tags.append(
             f'<source type="image/avif" srcset="{esc(prefix + a640)} 640w, {esc(prefix + a1200)} 1200w" sizes="{esc(sizes)}">'
         )
-    if img_small and src_rel.endswith(".webp"):
+    if img_small and src_rel.lower().endswith(".webp"):
         source_tags.append(
             f'<source type="image/webp" srcset="{esc(img_small)} 640w, {esc(img_large)} 1200w" sizes="{esc(sizes)}">'
         )
@@ -344,6 +362,8 @@ def render_cover_picture(
 
 
 def build_preload_tag(article: Dict[str, Any], article_dir: Path, prefix: str, sizes: str) -> str:
+    if not has_valid_cover(article, article_dir):
+        return ""
     a640, a1200 = get_avif_sources(article_dir)
     if a640 and a1200:
         return (
@@ -352,14 +372,14 @@ def build_preload_tag(article: Dict[str, Any], article_dir: Path, prefix: str, s
             f'imagesrcset="{esc(prefix + a640)} 640w, {esc(prefix + a1200)} 1200w" '
             f'imagesizes="{esc(sizes)}" fetchpriority="high">'
         )
-    cover = article.get("cover", {})
-    src_rel = cover.get("src", "")
-    if not src_rel or not (article_dir / src_rel).is_file():
-        return ""
+    cover = article["cover"]
+    src_rel = cover["src"]
     w1200 = prefix + src_rel
-    w640 = prefix + cover["src_small"] if cover.get("src_small") and (article_dir / cover["src_small"]).is_file() else ""
+    small_rel = str(cover.get("src_small") or "").strip()
+    w640 = prefix + small_rel if small_rel and (article_dir / small_rel).is_file() else ""
     srcset_part = f' imagesrcset="{esc(w640)} 640w, {esc(w1200)} 1200w" imagesizes="{esc(sizes)}"' if w640 else ""
-    mime = "image/webp" if src_rel.endswith(".webp") else "image/svg+xml" if src_rel.endswith(".svg") else "image/png"
+    ext = Path(src_rel).suffix.lower()
+    mime = "image/webp" if ext == ".webp" else "image/avif" if ext == ".avif" else "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"
     return f'<link rel="preload" as="image" type="{mime}" href="{esc(w1200)}"{srcset_part} fetchpriority="high">'
 
 
@@ -750,7 +770,7 @@ def render_markdown(md_text: str, article: Dict[str, Any], article_dir: Path) ->
             if i < len(lines) and lines[i].strip() == ":::":
                 i += 1
             inner_html = render_markdown("\n".join(inner_lines), article, article_dir)
-            title_part = f'<p class="callout-box__title">{esc(callout_title)}</p>' if callout_title else ""
+            title_part = f'<p class="callout-box__title">{render_inline(callout_title, glossary)}</p>' if callout_title else ""
             out.append(f'<aside class="callout-box">{title_part}{inner_html}</aside>')
             continue
 
@@ -862,7 +882,12 @@ def clean_markdown_for_geo(body_md: str, article: Dict[str, Any]) -> str:
             continue
         m_call = re.match(r"^:::callout\s*(.*)$", s)
         if m_call:
-            out.append(f"### {m_call.group(1).strip()}")
+            clean_title = re.sub(
+                r"\[\[([^\]]+)\]\]",
+                lambda m: m.group(1).split("|")[-1].strip(),
+                m_call.group(1).strip(),
+            )
+            out.append(f"### {clean_title}")
             continue
         if s == ":::":
             continue
@@ -935,15 +960,22 @@ def build_article_markdown_doc(site: Dict[str, Any], article: Dict[str, Any], ar
 # Loaders & Shared Templates
 # ============================================================================
 def load_site() -> Dict[str, Any]:
-    return json.loads(SITE_JSON.read_text(encoding="utf-8"))
+    site = json.loads(SITE_JSON.read_text(encoding="utf-8"))
+    site_name = site.get("name") or site.get("title") or "我的认知边界"
+    site["name"] = site_name
+    site["short_name"] = site.get("short_name") or site_name
+    site["tagline"] = site.get("tagline") or "每天跨出舒适区半步，按主题深度自然讲透"
+    site["description"] = site.get("description") or site["tagline"]
+    site["base_url"] = site.get("base_url") or "http://127.0.0.1:8787"
+    return site
 
 
-def load_articles() -> List[Tuple[Dict[str, Any], Path]]:
-    if not CONTENT_DIR.is_dir():
+def load_articles(articles_dir: Path = CONTENT_DIR) -> List[Tuple[Dict[str, Any], Path]]:
+    if not articles_dir.is_dir():
         return []
     entries: List[Tuple[Dict[str, Any], Path]] = []
     seen_slugs = set()
-    for folder in sorted(CONTENT_DIR.iterdir()):
+    for folder in sorted(articles_dir.iterdir()):
         if not folder.is_dir() or folder.name.startswith("."):
             continue
         meta_file = folder / "article.json"
@@ -1093,17 +1125,19 @@ def render_index(
         ],
     }
 
-    latest_article, latest_dir = articles[0]
-    latest_slug = latest_article["slug"]
-    latest_href = f"articles/{latest_slug}/"
-    preload_lead = build_preload_tag(
-        latest_article, latest_dir, f"articles/{latest_slug}/", "(max-width: 799px) 92vw, 640px"
-    )
-    og_image = (
-        f"{base_url}/articles/{latest_slug}/{latest_article['cover']['src']}"
-        if latest_article.get("cover", {}).get("src")
-        else None
-    )
+    preload_lead = ""
+    og_image: Optional[str] = None
+    cta_html = ""
+    if articles:
+        latest_article, latest_dir = articles[0]
+        latest_slug = latest_article["slug"]
+        latest_href = f"articles/{latest_slug}/"
+        preload_lead = build_preload_tag(
+            latest_article, latest_dir, f"articles/{latest_slug}/", "(max-width: 799px) 92vw, 640px"
+        )
+        if has_valid_cover(latest_article, latest_dir):
+            og_image = f"{base_url}/articles/{latest_slug}/{latest_article['cover']['src']}"
+        cta_html = f'<a class="btn-apple" href="{esc(latest_href)}">阅读最新一期 <span aria-hidden="true">›</span></a>'
 
     head = render_head(
         title=f"{site['name']} — {site['tagline']}",
@@ -1121,7 +1155,6 @@ def render_index(
         json_ld=home_ld,
     )
 
-    # Merge configured category order with actual article categories (no empty dead filter tabs!)
     present_cats = list(dict.fromkeys(a["category"] for a, _ in articles))
     ordered_cats = ["全部"] + [
         c for c in site.get("categories", []) if c != "全部" and c in present_cats
@@ -1130,26 +1163,39 @@ def render_index(
         if c not in ordered_cats:
             ordered_cats.append(c)
 
-    segmented_btns = "".join(
-        f'<button type="button" class="seg-btn" data-filter-category="{esc(cat)}" '
-        f'aria-pressed="{"true" if idx == 0 else "false"}">'
-        f'{esc(f"全部 ({len(articles)})" if cat == "全部" else cat)}</button>'
-        for idx, cat in enumerate(ordered_cats)
-    )
+    segmented_html = ""
+    if articles:
+        segmented_btns = "".join(
+            f'<button type="button" class="seg-btn" data-filter-category="{esc(cat)}" '
+            f'aria-pressed="{"true" if idx == 0 else "false"}">'
+            f'{esc(f"全部 ({len(articles)})" if cat == "全部" else cat)}</button>'
+            for idx, cat in enumerate(ordered_cats)
+        )
+        segmented_html = (
+            f'<div class="segmented" data-segmented role="group" aria-label="按领域筛选期刊">'
+            f'<span class="seg-slider" aria-hidden="true"></span>{segmented_btns}</div>'
+        )
 
     news_rows: List[str] = []
     for idx, (a, adir) in enumerate(articles):
         no_str = f"NO. {int(a.get('issue', 1)):02d}"
-        href = f"articles/{a['slug']}/"
+        slug = a["slug"]
+        href = f"articles/{slug}/"
         is_lead = " is-lead" if idx == 0 else ""
         card_sizes = "(max-width: 799px) 92vw, 640px" if idx == 0 else "(max-width: 799px) 92vw, 540px"
-        card_media = render_cover_picture(a, adir, f"articles/{a['slug']}/", sizes=card_sizes, lcp=(idx == 0))
+        has_cover = has_valid_cover(a, adir)
+        card_media_html = (
+            f'<div class="news-card__media">{render_cover_picture(a, adir, href, sizes=card_sizes, lcp=(idx == 0))}</div>'
+            if has_cover
+            else ""
+        )
+        card_cls = "news-card" if has_cover else "news-card news-card--typo"
         body_md = (adir / "body.md").read_text(encoding="utf-8")
         rtime = resolve_reading_time(a, body_md)
         news_rows.append(
             f'<li class="news-item{is_lead}" data-article-category="{esc(a["category"])}">'
-            f'<a class="news-card" href="{esc(href)}">'
-            f'<div class="news-card__media">{card_media}</div>'
+            f'<a class="{card_cls}" href="{esc(href)}">'
+            f"{card_media_html}"
             f'<div class="news-card__body">'
             f"<div>"
             f'<div class="news-meta"><span>{esc(no_str)} · {esc(a["category"])}</span>'
@@ -1162,6 +1208,20 @@ def render_index(
             f'<span>约 {esc(rtime)} 分钟阅读 · 含图解与互动实验</span>'
             f'<span class="news-read">阅读全文 <span aria-hidden="true">›</span></span>'
             f"</div></div></a></li>"
+        )
+
+    if news_rows:
+        archive_body_html = (
+            f'<ol class="news-grid">{"".join(news_rows)}</ol>'
+            f'<p class="filter-empty" data-filter-empty hidden>该领域暂无已出版期刊，可先切换回「全部」浏览。</p>'
+        )
+    else:
+        archive_body_html = (
+            '<div class="empty-archive">'
+            '<p class="empty-archive__kicker">READY FOR ISSUE #001</p>'
+            '<h3 class="empty-archive__title">你的个人阅读站已就绪，正在等待第 1 期创刊</h3>'
+            '<p class="empty-archive__desc">直接让你的本地 AI 助手按 <code>SKILL.md</code> 完成 1 轮极简初始化，为你量身采编第 1 期专属跨学科长文放入 <code>content/articles/</code>，再运行 <code>python3 scripts/new_article.py validate --build</code> 即可在这里呈现。</p>'
+            "</div>"
         )
 
     raw_html = (
@@ -1193,17 +1253,15 @@ def render_index(
         f'<span class="masthead__sep" aria-hidden="true">·</span>'
         f"<span>每日按最近发展区拓展</span>"
         f"</div>"
-        f'<a class="btn-apple" href="{esc(latest_href)}">阅读最新一期 <span aria-hidden="true">›</span></a>'
+        f"{cta_html}"
         f"</div></div></section>"
-        # Section 2: Segmented Category Filter + 1 Large Lead + 2x2 Apple Newsroom Gallery
+        # Section 2: Segmented Category Filter + 1 Large Lead + 2x2 Apple Newsroom Gallery (or Empty State)
         f'<section class="archive-sec" id="archive" aria-labelledby="archive-heading"><div class="wrap">'
         f'<div class="archive-head">'
         f'<h2 class="archive-head__title" id="archive-heading">全部期刊</h2>'
-        f'<div class="segmented" data-segmented role="group" aria-label="按领域筛选期刊">'
-        f'<span class="seg-slider" aria-hidden="true"></span>{segmented_btns}</div>'
+        f"{segmented_html}"
         f"</div>"
-        f'<ol class="news-grid">{"".join(news_rows)}</ol>'
-        f'<p class="filter-empty" data-filter-empty hidden>该领域暂无已出版期刊，可先切换回「全部」浏览。</p>'
+        f"{archive_body_html}"
         f"</div></section>"
         f'<div class="visually-hidden" aria-live="polite" data-live-announcer></div>'
         f"</main>"
@@ -1253,9 +1311,10 @@ def render_article(
     slug = article["slug"]
     no_str = f"NO. {int(article.get('issue', 1)):02d}"
     canonical = f"{base_url}/articles/{slug}/"
+    has_cover = has_valid_cover(article, article_dir)
     og_img = (
         f"{base_url}/articles/{slug}/{article['cover']['src']}"
-        if article.get("cover", {}).get("src")
+        if has_cover
         else None
     )
 
@@ -1354,9 +1413,14 @@ def render_article(
         json_ld=article_ld,
     )
 
-    cover_html = render_cover_picture(
-        article, article_dir, "", sizes="(max-width: 720px) 92vw, 680px", lcp=True
-    )
+    cover_figure_html = ""
+    if has_cover:
+        cover_html = render_cover_picture(
+            article, article_dir, "", sizes="(max-width: 720px) 92vw, 680px", lcp=True
+        )
+        cap_text = str(article.get("cover", {}).get("caption") or "").strip()
+        cap_html = f"<figcaption>{esc(cap_text)}</figcaption>" if cap_text else ""
+        cover_figure_html = f'<figure class="cover-figure">{cover_html}{cap_html}</figure>'
     tldr_items = "".join(f"<li>{esc(item)}</li>" for item in article.get("tldr", []))
 
     bib_items = "".join(
@@ -1451,8 +1515,7 @@ def render_article(
         f'<span>{esc(article.get("zpd_level", "ZPD 推荐"))}</span>'
         f'<button type="button" class="print-btn" data-print-article>打印早报</button>'
         f"</div></header>"
-        f'<figure class="cover-figure">{cover_html}'
-        f'<figcaption>{esc(article.get("cover", {}).get("caption", ""))}</figcaption></figure>'
+        f"{cover_figure_html}"
         f'<section class="tldr-box" aria-labelledby="tldr-heading">'
         f'<h2 class="tldr-kicker" id="tldr-heading">30 秒核心结论</h2>'
         f'<ol class="tldr-list">{tldr_items}</ol>'
@@ -1596,7 +1659,7 @@ def build_articles_json(site: Dict[str, Any], articles: List[Tuple[Dict[str, Any
                 "url": f"{base_url}/articles/{a['slug']}/",
                 "markdown_url": f"{base_url}/articles/{a['slug']}/index.md",
                 "path": f"articles/{a['slug']}/",
-                "cover": f"articles/{a['slug']}/{a['cover']['src']}" if a.get("cover", {}).get("src") else "",
+                "cover": f"articles/{a['slug']}/{a['cover']['src']}" if has_valid_cover(a, adir) else "",
                 "resource_urls": [r["url"] for r in a.get("resources", [])],
             }
         )
@@ -1699,11 +1762,9 @@ def build_robots(site: Dict[str, Any]) -> str:
     )
 
 
-def build_site(output_dir: Path = DIST_DIR) -> Dict[str, Any]:
+def build_site(output_dir: Path = DIST_DIR, articles_dir: Path = CONTENT_DIR) -> Dict[str, Any]:
     site = load_site()
-    articles = load_articles()
-    if not articles:
-        raise RuntimeError("No articles found under content/articles/. Add at least one issue before building.")
+    articles = load_articles(articles_dir)
 
     raw_css = (TEMPLATES_DIR / "styles.css").read_text(encoding="utf-8")
     css_home = extract_page_css(raw_css, "home")
@@ -1779,9 +1840,11 @@ def build_site(output_dir: Path = DIST_DIR) -> Dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build Cognitive Horizon static reading site")
     parser.add_argument("--output-dir", default="", help="Optional custom output directory (default: ./dist)")
+    parser.add_argument("--articles-dir", default="", help="Optional custom articles directory (default: ./content/articles)")
     args = parser.parse_args()
     out = Path(args.output_dir).resolve() if args.output_dir else DIST_DIR
-    result = build_site(output_dir=out)
+    arts = Path(args.articles_dir).resolve() if args.articles_dir else CONTENT_DIR
+    result = build_site(output_dir=out, articles_dir=arts)
     print(
         f"[build] Built {result['articles']} article(s) into {result['output_dir']} "
         f"(inline CSS home={result['css_home_bytes']}B, article={result['css_article_bytes']}B, "

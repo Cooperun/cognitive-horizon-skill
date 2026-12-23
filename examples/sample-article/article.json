@@ -12,7 +12,7 @@
     "旋转陀螺",
     "α-Rank"
   ],
-  "reading_time": 8,
+  "reading_time": "auto",
   "zpd_level": "认知进阶 · ZPD Lv.2",
   "zpd_note": "无需数学公式基础，会玩石头剪刀布就能看懂 DeepMind 博弈研究",
   "hook": "如果 A 能赢 B、B 能赢 C，那 A 就一定能赢 C 吗？从游戏天梯、大模型竞技场到沙漠蜥蜴，真实世界常常不是一把直尺，而是一只旋转的陀螺。",
