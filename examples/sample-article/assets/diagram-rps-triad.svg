@@ -85,13 +85,13 @@
   <text x="347" y="196" text-anchor="middle" class="c-edge">潜行偷家</text>
 
   <!-- Lizard throat morph nodes -->
-  <rect x="400" y="136" width="80" height="32" rx="16" fill="#D94F3D"/>
+  <rect x="400" y="136" width="80" height="32" rx="16" fill="var(--accent, #D94F3D)"/>
   <text x="440" y="156" text-anchor="middle" class="c-node">橙喉霸主</text>
 
-  <rect x="462" y="236" width="80" height="32" rx="16" fill="#0071E3"/>
+  <rect x="462" y="236" width="80" height="32" rx="16" fill="var(--indigo, #0071E3)"/>
   <text x="502" y="256" text-anchor="middle" class="c-node">蓝喉护卫</text>
 
-  <rect x="338" y="236" width="80" height="32" rx="16" fill="#C98500"/>
+  <rect x="338" y="236" width="80" height="32" rx="16" fill="var(--ochre, #B26B00)"/>
   <text x="378" y="256" text-anchor="middle" class="c-node">黄喉潜行</text>
 
   <!-- Bottom insight -->

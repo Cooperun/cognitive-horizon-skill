@@ -25,6 +25,97 @@ SLUG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 BUILTIN_MICROLABS = {"clone-sim", "littles-law", "motion-rhythm", "roofline-sim", "mdl-sim"}
 RASTER_COVER_EXTS = {".webp", ".avif", ".png", ".jpg", ".jpeg"}
 
+SVG_BANNED_NAMED_COLORS = {
+    "aqua", "black", "blue", "chartreuse", "coral", "cyan", "deeppink",
+    "deepskyblue", "dodgerblue", "fuchsia", "gold", "gray", "green", "grey",
+    "hotpink", "indigo", "lime", "magenta", "maroon", "navy", "olive",
+    "orange", "pink", "purple", "red", "silver", "springgreen", "teal",
+    "violet", "yellow",
+}
+
+
+def validate_diagram_svg(svg_path: Path, slug: str, fig_key: str) -> List[str]:
+    """Enforce editorial dual-theme infographic standards on body diagram SVGs."""
+    errs: List[str] = []
+    label = f"{slug}: figure '{fig_key}' ({svg_path.name})"
+    svg_text = svg_path.read_text(encoding="utf-8")
+
+    try:
+        root = ET.fromstring(svg_text)
+    except ET.ParseError as exc:
+        return [f"{label}: invalid SVG XML: {exc}"]
+
+    if not root.tag.endswith("svg"):
+        errs.append(f"{label}: root element must be <svg>")
+
+    # 1. Require wide editorial viewBox (>= 640px wide)
+    vb = (root.attrib.get("viewBox") or "").strip()
+    vb_parts = re.split(r"[\s,]+", vb) if vb else []
+    if len(vb_parts) != 4:
+        errs.append(
+            f"{label}: missing valid viewBox='minX minY width height' (recommended wide canvas e.g. '0 0 880 468')"
+        )
+    else:
+        try:
+            vb_w = float(vb_parts[2])
+            vb_h = float(vb_parts[3])
+            if vb_w < 640 or vb_h <= 0:
+                errs.append(
+                    f"{label}: viewBox width {vb_w:g} is too narrow (< 640); use a wide editorial canvas (recommended 840–920 x 380–540, e.g. '0 0 880 468')"
+                )
+        except ValueError:
+            errs.append(f"{label}: non-numeric viewBox '{vb}'")
+
+    # 2. Require dual-theme semantic CSS variables
+    has_ink = "var(--ink" in svg_text
+    has_surface = ("var(--surface" in svg_text) or ("var(--bg" in svg_text)
+    if not (has_ink and has_surface):
+        errs.append(
+            f"{label}: must use dual-theme semantic variables (both var(--ink...) and var(--surface...)/var(--bg...)) so light & dark modes render cleanly"
+        )
+
+    # 3. Ban cyber glow / drop-shadow filters
+    if re.search(r"<\s*filter\b|\bfeGaussianBlur\b|\bfeDropShadow\b", svg_text, re.IGNORECASE):
+        errs.append(
+            f"{label}: <filter>/feGaussianBlur/feDropShadow glow effects are forbidden in editorial infographics"
+        )
+
+    # 4. Ban bare non-white hardcoded colors (var(--token, #fallback) is allowed and stripped first)
+    no_comments = re.sub(r"<!--[\s\S]*?-->", "", svg_text)
+    stripped = re.sub(r"var\(\s*--[a-zA-Z0-9_-]+(?:\s*,\s*[^)]+)?\)", "__VAR__", no_comments)
+
+    color_values: List[str] = []
+    for m in re.finditer(r'\b(?:fill|stroke|stop-color|color)\s*=\s*["\']([^"\']+)["\']', stripped, re.IGNORECASE):
+        color_values.append(m.group(1))
+    for m in re.finditer(r"\b(?:fill|stroke|stop-color|color|background|background-color)\s*:\s*([^;}\"']+)", stripped, re.IGNORECASE):
+        color_values.append(m.group(1))
+
+    offending: List[str] = []
+    for raw_val in color_values:
+        val = raw_val.strip()
+        low = val.lower()
+        if not low or low in ("__var__", "none", "transparent", "currentcolor", "inherit", "initial", "unset", "#fff", "#ffffff", "white"):
+            continue
+        if low.startswith("url(#"):
+            continue
+        for hm in re.finditer(r"#[0-9a-f]{3,8}\b", low):
+            hx = hm.group(0)
+            if hx not in ("#fff", "#ffffff"):
+                offending.append(hx)
+        for fm in re.finditer(r"\b(?:rgba?|hsla?)\([^)]*\)", low):
+            offending.append(fm.group(0))
+        for tok in re.findall(r"[a-z]+", low):
+            if tok in SVG_BANNED_NAMED_COLORS:
+                offending.append(tok)
+
+    if offending:
+        uniq = ", ".join(dict.fromkeys(offending))
+        errs.append(
+            f"{label}: bare hardcoded color(s) [{uniq}] are forbidden; use semantic tokens like var(--surface), var(--surface-soft), var(--accent-soft), var(--indigo-soft), var(--sage-soft), var(--ochre-soft), var(--ink), or var(--accent) (only #FFFFFF is allowed for text inside solid nodes)"
+        )
+
+    return errs
+
 REQUIRED_FIELDS = (
     "issue",
     "slug",
@@ -118,7 +209,7 @@ def validate_article_dir(folder: Path) -> List[str]:
                 elif spath.stat().st_size == 0:
                     errors.append(f"{folder.name}: cover src_small file is empty ({cover_small})")
 
-    # Validate figure assets & SVG XML
+    # Validate figure assets & editorial SVG quality gate
     figures = meta.get("figures", {})
     if isinstance(figures, dict):
         for key, fig in figures.items():
@@ -127,10 +218,7 @@ def validate_article_dir(folder: Path) -> List[str]:
             if not fsrc or not fpath.is_file():
                 errors.append(f"{folder.name}: figure '{key}' file not found ({fsrc})")
             elif fpath.suffix.lower() == ".svg":
-                try:
-                    ET.fromstring(fpath.read_text(encoding="utf-8"))
-                except ET.ParseError as exc:
-                    errors.append(f"{folder.name}: invalid SVG '{fsrc}': {exc}")
+                errors.extend(validate_diagram_svg(fpath, folder.name, key))
 
     # Validate resources & reference URLs
     resources = meta.get("resources", [])

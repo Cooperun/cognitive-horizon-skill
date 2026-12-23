@@ -239,14 +239,14 @@ a{color:inherit;text-decoration:none}
   --indigo:#0071e3;--indigo-soft:#ebf4ff;
   --sage:#1d8348;--sage-soft:#eaf7ef;
   --ochre:#b26b00;--ochre-soft:#fef6e4;
-  --surface:#ffffff;--surface-soft:#f5f5f7
+  --surface:#ffffff;--surface-soft:#f5f5f7;--border-strong:#d2d2d7
 }
 :root[data-theme="dark"] .diagram-figure__canvas{
-  --accent:#ff6961;--accent-ink:#ff857d;--accent-soft:#2e1917;
-  --indigo:#2997ff;--indigo-soft:#122538;
-  --sage:#30d158;--sage-soft:#132a1b;
-  --ochre:#ffd60a;--ochre-soft:#2b2310;
-  --surface:#1c1c1e;--surface-soft:#141416
+  --accent:#e87a6d;--accent-ink:#f29c92;--accent-soft:#2e1d1b;
+  --indigo:#6aa9e9;--indigo-soft:#172434;
+  --sage:#5bb982;--sage-soft:#16281f;
+  --ochre:#d9a64a;--ochre-soft:#2b2314;
+  --surface:#1c1c1e;--surface-soft:#141416;--border-strong:#3e3e42
 }
 .diagram-figure__canvas svg{display:block;width:100%;height:auto}
 .diagram-figure figcaption{margin:12px 0 0;font-size:.82rem;line-height:1.65;color:var(--ink-secondary);text-align:center}
