@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-read.byronkit.com-0071E3)](https://read.byronkit.com)
-[![Compatible](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Orca-1D1D1F)](#支持的本地-ai-工具)
+[![Compatible](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Orca%20%7C%20Trae%20%7C%20OpenClaw%20%7C%20WorkBuddy%20%7C%20%E8%B1%86%E5%8C%85%E5%B7%A5%E4%BD%9C%20%26%20More-1D1D1F)](#支持的本地与桌面-ai-智能体)
 
 <p align="center">
   <a href="https://read.byronkit.com">
@@ -34,7 +34,7 @@
 
 ## 一键接入 Prompt（推荐 · 30 秒零手工配置）
 
-**不需要 `git clone`，也不需要手改任何 JSON！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor / Orca**：
+**不需要 `git clone`，也不需要手改任何 JSON！** 直接复制下面这段提示词，发给你的 **Claude Code / Codex / Cursor / Orca**，或国内主流智能体（如 **Trae / WorkBuddy / 豆包工作 / OpenClaw / Qoder / Kimi** 等任何支持 `SKILL.md` 或记忆体系的 AI 助手）：
 
 ```text
 请帮我安装并启用开源仓库 https://github.com/Cooperun/cognitive-horizon-skill 里的 SKILL.md（认知边界每日早报）。
@@ -74,14 +74,14 @@
 
 ---
 
-## 支持的本地 AI 工具
+## 支持的本地与桌面 AI 智能体
 
-本 Skill 遵循标准 `SKILL.md` 规范，开箱兼容以下本地 AI Agent 环境：
+本 Skill 遵循通用 `SKILL.md` 规范，开箱兼容海内外主流本地/桌面 AI 智能体与个人记忆助手：
 
-- **Claude Code**
-- **Codex CLI / Codex App**
-- **Cursor**
-- **Orca**
+- **国际主流**：Claude Code、Codex（CLI / App）、Cursor、Orca
+- **国内主流**：**Trae、WorkBuddy、豆包工作、OpenClaw、Qoder（通义灵码）、Kimi、扣子（Coze）**，以及**任何支持标准 `SKILL.md` 或个人记忆体系的本地/桌面 AI 智能体**
+
+> 若你使用的是以内置记忆为主的对话型智能体（如豆包工作、Kimi 等，不具备本地目录扫描权限），Skill 会自动回退为「基于内置记忆 + 1 轮极简问答」完成初始化，同样开箱即用。
 
 ---
 
@@ -98,7 +98,9 @@
 <details>
 <summary>进阶参考：手动安装与配置格式说明（常规用户无需操作）</summary>
 
-如果你更习惯手动克隆安装，可将仓库克隆后把 `SKILL.md` 放到对应工具的 Skills 目录（例如 `~/.claude/skills/cognitive-horizon/SKILL.md`、`~/.codex/skills/cognitive-horizon/SKILL.md`、`.cursor/skills/cognitive-horizon/SKILL.md` 或 Orca Skills 目录）：
+本仓库遵循通用 `SKILL.md` 规范。如果你更习惯手动安装：
+- **本地 CLI / IDE 智能体**（Claude Code / Codex / Cursor / Orca / Trae / OpenClaw / Qoder 等）：克隆仓库后，将 `SKILL.md` 放入对应工具的 Skills 目录（例如 `~/.claude/skills/cognitive-horizon/SKILL.md`、`~/.codex/skills/cognitive-horizon/SKILL.md`、`.cursor/skills/cognitive-horizon/SKILL.md` 或各工具工作区技能目录）；
+- **桌面/对话型国内智能体**（WorkBuddy / 豆包工作 / Kimi / 扣子 Coze 等）：若支持导入技能文件直接导入 `SKILL.md`，或将其粘贴至自定义指令 / 个人知识库即可生效。
 
 ```bash
 git clone https://github.com/Cooperun/cognitive-horizon-skill.git
