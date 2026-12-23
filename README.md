@@ -31,24 +31,15 @@
 - **自由丰富的视觉表达与实时微实验**：遵循「形态服务于表达」的双主题 SVG 规范并由校验器自动拦截荧光硬编码色与发光滤镜，搭配可亲手拨动变量的实时交互微实验。
 - **干净起步，封面宁缺毋滥**：`content/articles/` 默认为空、从你的专属 Issue #001 开始（范例隔离在 `examples/sample-article/`）；无封面图时优雅切换纯排版卡片，绝不硬画丑 SVG 封面。
 
-## 效果预览
+## 效果预览（100% 开源本地版实景）
 
-| 轻量化苹果画廊（浅色） | 70/30 最近发展区拓展 |
+| 开源轻量首页（深色模式） | 开源文章阅读器（悬浮目录 + 内联图解） |
 | :---: | :---: |
-| [![浅色画廊](./docs/images/archive-light.png)](https://read.byronkit.com/#archive) | [![最近发展区演进](./docs/images/scrolly-zpd-dark.png)](https://read.byronkit.com/#story) |
+| ![开源轻量首页深色模式](./docs/images/local-home-dark.png) | ![开源文章阅读器正文与内联图解](./docs/images/local-article-reader.png) |
 
-| 实时交互微实验 · 克隆体操控（暗色） | 实时交互微实验 · Roofline 屋顶图（浅色） |
+| 内置交互微实验 · 克隆体操控（暗色） | 内置交互微实验 · Roofline 屋顶图（浅色） |
 | :---: | :---: |
-| [![克隆体操控模拟器](./docs/images/microlab-clone-dark.png)](https://read.byronkit.com/articles/2026-12-23-why-rankings-lie/) | [![Roofline 屋顶图滑块](./docs/images/microlab-roofline-light.png)](https://read.byronkit.com/articles/2026-12-20-roofline-and-llm-speed-wall/) |
-
-<details>
-<summary>查看线上旗舰示范站首屏预览（read.byronkit.com）</summary>
-
-<p align="center">
-  <a href="https://read.byronkit.com"><img src="./docs/images/hero-dark.png" alt="认知边界 · 旗舰示范站预览" width="100%"></a>
-</p>
-
-</details>
+| ![克隆体操控模拟器](./docs/images/microlab-clone-dark.png) | ![Roofline 屋顶图滑块](./docs/images/microlab-roofline-light.png) |
 
 <details id="手动运行目录结构与隐私护栏">
 <summary>手动运行命令、仓库结构与隐私护栏细节</summary>
