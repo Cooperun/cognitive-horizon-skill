@@ -1,6 +1,6 @@
 ---
 name: cognitive-horizon
-description: Privacy-first local & desktop AI cognitive expansion skill with zero-manual-JSON interactive onboarding and automatic session/memory scanning. Compatible with international and domestic mainstream AI agents including Claude Code, Codex, Cursor, Orca, Trae, WorkBuddy, 豆包工作, OpenClaw, Qoder, Kimi, and Coze. Automatically builds a sanitized cognitive profile in one conversational turn, incrementally tracks recent topics without leaving the user's machine, and generates a daily 70% focused depth + 30% cross-domain serendipity brief with verified sources, 1 interactive micro-lab, A4 print layout, and a 3-question feedback loop.
+description: Privacy-first local & desktop AI cognitive expansion skill with zero-manual-JSON interactive onboarding and automatic session/memory scanning. Compatible with international and domestic mainstream AI agents including Claude Code, Codex, Cursor, Trae, WorkBuddy, 豆包工作, OpenClaw, Qoder, and Kimi. Automatically builds a sanitized cognitive profile in one conversational turn, incrementally tracks recent topics without leaving the user's machine, and generates a daily 70% focused depth + 30% cross-domain serendipity brief with verified sources, 1 interactive micro-lab, A4 print layout, and a 3-question feedback loop.
 ---
 
 # Cognitive Horizon — Local Daily Cognitive Brief Skill
@@ -16,8 +16,8 @@ When `profile.json` does **not** exist yet, **NEVER ask the user to manually cop
 Instead, initiate **at most 1 short, natural conversational turn** asking just three tiny things:
 
 1. **Automatic Read-Only Scan Permission (自动扫描授权)**:
-   - Ask whether the user allows read-only scanning of their recent AI session titles/topic summaries (across Claude Code, Codex, Cursor, Orca, Trae, WorkBuddy, OpenClaw, Qoder, etc.) plus optional workspace `README.md` or note headings.
-   - **Memory-Native Agent Fallback**: For conversational agents built primarily around built-in memory without local folder scanning access (such as 豆包工作, Kimi, or Coze), Phase 0 seamlessly falls back to initializing from the agent's built-in memory + this single 1-turn Q&A — zero extra setup needed.
+   - Ask whether the user allows read-only scanning of their recent AI session titles/topic summaries (across Claude Code, Codex, Cursor, Trae, WorkBuddy, OpenClaw, Qoder, etc.) plus optional workspace `README.md` or note headings.
+   - **Memory-Native Agent Fallback**: For conversational agents built primarily around built-in memory without local folder scanning access (such as 豆包工作 or Kimi), Phase 0 seamlessly falls back to initializing from the agent's built-in memory + this single 1-turn Q&A — zero extra setup needed.
    - Proactively state the hard privacy denylist up front: **never** read `.env*`, API keys/tokens, `~/.ssh`, `~/.aws`, passwords, or any private folder the user excludes.
 2. **Optional Zero-Foundation New Domain (零基础新领域，可选)**:
    - Ask if there is any brand-new field they have been wanting to learn *"from scratch without knowing where to start"* (completely optional — replying "none / you decide" is fine).

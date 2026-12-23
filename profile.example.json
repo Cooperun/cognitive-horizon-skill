@@ -40,14 +40,12 @@
         "claude-code",
         "codex",
         "cursor",
-        "orca",
         "trae",
         "workbuddy",
         "doubao-work",
         "openclaw",
         "qoder",
-        "kimi",
-        "coze"
+        "kimi"
       ],
       "last_scanned_at": null
     },
