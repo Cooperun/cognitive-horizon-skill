@@ -1,5 +1,6 @@
 {
-  "schema_version": "1.0",
+  "_comment": "Auto-generated and incrementally updated by your AI agent during first-run interactive onboarding. Shown here for schema reference only — no manual editing required.",
+  "schema_version": "1.1",
   "edition_name": "My Daily Cognitive Horizon",
   "output_dir": "./issues",
   "learning_log": "./learning-log.md",
@@ -33,7 +34,17 @@
   },
   "local_radar": {
     "enabled": true,
-    "scan_policy": "read_only_titles_and_readme_only",
+    "session_radar": {
+      "auto_scan_local_sessions": true,
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "orca"
+      ],
+      "last_scanned_at": null
+    },
+    "scan_policy": "read_only_session_titles_and_readme_only",
     "allowlist": [
       "./notes/reading-topics/",
       "./workspace/*/README.md"

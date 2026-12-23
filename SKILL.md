@@ -1,66 +1,81 @@
 ---
 name: cognitive-horizon
-description: Privacy-first local AI cognitive expansion skill (compatible with Claude Code, Codex, Cursor, and Orca). Distills local whitelisted context into sanitized concepts, curates a daily 70% focused depth + 30% serendipitous cross-domain ZPD reading brief with verified sources, 1 interactive micro-lab, and a 3-question feedback loop into a standalone local Markdown and single-file HTML reader.
+description: Privacy-first local AI cognitive expansion skill with zero-manual-JSON interactive onboarding and automatic local session scanning (compatible with Claude Code, Codex, Cursor, and Orca). Automatically builds a sanitized cognitive profile in one conversational turn, incrementally scans recent local AI session topics without leaving the machine, and generates a daily 70% focused depth + 30% cross-domain serendipity reading brief with verified sources, 1 interactive micro-lab, A4 print layout, and a 3-question feedback loop.
 ---
 
 # Cognitive Horizon — Local Daily Cognitive Brief Skill
 
-Turn your local AI agent into a **privacy-first daily cognitive curator** that helps you break through the *"don't know what you don't know"* blind spot — delivering one 8-minute illustrated brief every morning, tailored to your **Zone of Proximal Development (ZPD)**.
+Turn your local AI agent into a **zero-config, privacy-first daily cognitive curator** that breaks through the *"don't know what you don't know"* blind spot — delivering one 8-minute illustrated local brief every morning tailored to your **Zone of Proximal Development (ZPD)**.
 
 ---
 
-## 1. Local Context Radar & Strict Privacy Guardrails
+## Phase 0: First-Run Interactive Onboarding (Zero Manual JSON)
 
-Before choosing today's topic, read the user's `profile.json` (template: `profile.example.json`) and `learning-log.md` (create it on first run if missing).
+When `profile.json` does **not** exist yet, **NEVER ask the user to manually copy, create, or edit any JSON file.**
 
-### Whitelist-Only, Read-Only Scanning
-- Only inspect paths explicitly listed in `local_radar.allowlist` when `local_radar.enabled === true`.
-- Read **titles, top-level headings, tags, and high-level `README.md` summaries only**. Never ingest full source code implementations, private diaries, or raw chat transcripts.
+Instead, initiate **at most 1 short, natural conversational turn** asking just three tiny things:
 
-### Absolute Denylist (Never Read)
-- Never access `.env`, `.env.*`, `*.pem`, `*.key`, `*secret*`, `*token*`, `~/.ssh`, `~/.aws`, `~/.gnupg`, keychains, browser profiles, private finance/medical folders, or any path listed in `local_radar.denylist`.
+1. **Automatic Read-Only Scan Permission (自动扫描授权)**:
+   - Ask whether the user allows read-only scanning of their recent local AI session titles/topic summaries (across Claude Code, Codex, Cursor, or Orca) plus optional workspace `README.md` or note headings.
+   - Proactively state the hard privacy denylist up front: **never** read `.env*`, API keys/tokens, `~/.ssh`, `~/.aws`, passwords, or any private folder the user excludes.
+2. **Optional Zero-Foundation New Domain (零基础新领域，可选)**:
+   - Ask if there is any brand-new field they have been wanting to learn *"from scratch without knowing where to start"* (completely optional — replying "none / you decide" is fine).
+3. **Reading Style & Daily Time (阅读与推送偏好)**:
+   - Confirm preferred daily time (default `09:00`) and tone (relaxed beginner-friendly magazine storytelling vs. slightly deeper technical intuition).
 
-### Privacy Stays Local (Mandatory Sanitization)
-- Distill local signals strictly in-memory into **3–5 abstract, domain-level concepts** (e.g., *"non-transitive games"*, *"memory bandwidth wall"*, *"minimum description length"*, *"cash-flow intuition"*).
-- **Never** include private project names, local file paths, company/client names, verbatim personal notes, or credentials in web search queries, generated articles, or output logs.
+### What Happens Immediately After the User's 1-Sentence Reply
+Even if the user simply replies *"Sure, go ahead and scan"* (「可以，你帮我扫」):
+1. Perform the authorized read-only scan of recent local AI session topics and optional workspace headings;
+2. Distill findings strictly in memory into **3–5 completely sanitized, abstract disciplinary concepts**;
+3. **Automatically generate and write `profile.json`** (and initialize `learning-log.md`) — zero manual editing required;
+4. Show the user a concise **3-line human-readable summary** of the cognitive profile just created;
+5. Immediately generate **Issue #001** (Markdown + standalone single-file HTML reader with 1 interactive micro-lab + 3-question quiz + A4 print mode), and offer to help set up a daily `09:00` local schedule if desired.
 
 ---
 
-## 2. 70/30 ZPD Topic Curation & Anti-Duplication
+## Phase 1: Daily Incremental Local Session Scanning & Privacy Redlines
 
-Combine `profile.json` + `learning-log.md` (past issues and quiz feedback scores) to select **one** fresh topic:
+Treat `profile.json` as the **agent's own persistent local memory**, never as a static file the user has to maintain by hand.
 
-- **70% Mainline Expansion**: Connect a sanitized local exploration concept (or the next milestone in `zero_foundation_tracks` for beginners starting a brand-new field from scratch) to a deeper first-principles model sitting just half a step above the reader's comfort zone.
-- **30% Serendipitous Cross-Domain Discovery**: Intentionally introduce an unexpected, high-leverage mental model from an adjacent or distant discipline (biology, film editing, queueing theory, information theory, behavioral economics) to create a genuine *"aha"* encounter.
-- **Zero Duplication**: Check `learning-log.md` and your output directory so you never repeat an already covered slug or core model.
+### Automatic Incremental Session Radar
+On every subsequent daily run:
+1. Check `local_radar.session_radar.last_scanned_at` in `profile.json`;
+2. Automatically perform a read-only incremental scan of **new local AI session titles/summaries** and authorized `README.md`/note headings created since the last issue;
+3. Refresh the agent's local concept focus in `profile.json` and update `last_scanned_at`;
+4. Combine refreshed signals with `learning-log.md` and any pasted quiz feedback from the previous issue.
+
+### Hard Privacy Guardrails (Privacy Stays Local)
+- **Read-Only High-Level Signals Only**: Scan only session titles/topic summaries, `README.md` overviews, and note headings within authorized scope. Never ingest full private source implementations, diaries, or raw chat transcripts.
+- **Absolute Denylist (Never Read)**: `.env`, `.env.*`, `*.pem`, `*.key`, `*secret*`, `*token*`, `~/.ssh`, `~/.aws`, `~/.gnupg`, keychains, browser profiles, private finance/medical folders, and any user-excluded paths in `local_radar.denylist`.
+- **Mandatory In-Memory Sanitization**: Before issuing any web search query or writing a single line of an article, compress local clues into **3–5 abstract domain concepts** (e.g., *"non-transitive games"*, *"memory bandwidth wall"*, *"minimum description length"*). **Zero** private project names, local file paths, client/company names, verbatim personal notes, or credentials may ever leak into search queries, `index.md`, `index.html`, or logs.
+
+---
+
+## Phase 2: 70/30 ZPD Topic Curation & Anti-Duplication
+
+Select **one** fresh topic per issue:
+
+- **70% Mainline Expansion**: Connect a freshly distilled local session concept — or the next step in `zero_foundation_tracks` for beginners learning a brand-new field (Week 1 everyday analogies → Week 2 visual structure → Week 3–4 real cases) — to a deeper first-principles model sitting just half a step above current familiarity.
+- **30% Serendipitous Cross-Domain Discovery**: Deliberately introduce an unexpected, high-leverage mental model from a distant field (evolutionary biology, film editing, queueing theory, information theory, behavioral economics) to create a genuine *"aha"* encounter.
+- **Zero Duplication**: Cross-check `learning-log.md` and `./issues/` so no slug or core mental model is repeated.
 - **Quiz Feedback Calibration**:
-  - Previous self-check `0–1/3`: slow down slightly, use richer everyday analogies and gentler concept steps.
-  - Previous self-check `2/3`: keep current ZPD stride.
-  - Previous self-check `3/3`: step up cross-domain synthesis and primary literature depth.
+  - Previous self-check `0–1/3`: slow down slightly, increase everyday metaphors and inline glossary scaffolding;
+  - Previous self-check `2/3`: maintain current ZPD stride;
+  - Previous self-check `3/3`: elevate cross-domain transfer and primary literature depth.
 
 ---
 
-## 3. Verified Research & Beginner-Friendly Editorial Standard
+## Phase 3: Verified Research, Interactive Micro-Lab & Local Output
 
-1. **Mandatory Live Source Verification**:
-   - Search and verify every external reference (papers, DOIs, books, reputable explainers) before citing.
-   - **Zero fabricated URLs, DOIs, or statistics.** Include 5–8 verified links tagged by difficulty (`Intro` / `Deep Dive` / `Paper`).
-2. **Story-First Writing (~2,000–3,000 Chinese chars or ~1,200–1,800 English words)**:
-   - Open with a vivid counter-intuitive everyday scene (not dry textbook definitions).
-   - Start with a **30-second TL;DR** (3 crisp bullet points).
-   - Include at least 1 comparison table, 5–8 clickable inline plain-language glossary terms, and 1–2 clean inline SVG diagrams (light/dark friendly, zero overlapping text).
-3. **1 Interactive Micro-Lab (Zero External Libraries)**:
-   - Embed one lightweight, self-contained HTML/CSS/JS interactive widget directly tied to the article's core intuition (e.g., slider demonstrating queueing congestion, overfitting vs. compression balance, or clone manipulation), working smoothly on desktop and 390px mobile.
+1. **Mandatory Live Source Verification**: Verify every cited paper, DOI, book, and explainer online before citing (**zero fabricated URLs/DOIs**). Include 5–8 verified links tagged `Intro` / `Deep Dive` / `Paper`.
+2. **Story-First Editorial Brief (~2,000–3,000 Chinese chars or ~1,200–1,800 English words)**:
+   - Open with a vivid counter-intuitive everyday scene + a **30-second TL;DR** (3 crisp bullets);
+   - Include at least 1 comparison table, 5–8 clickable inline plain-language glossary terms, and 1–2 crisp inline SVG diagrams (light/dark friendly, zero overlapping text).
+3. **1 Zero-Dependency Interactive Micro-Lab**: Embed one self-contained HTML/CSS/JS/SVG experiment directly demonstrating the article's core intuition (sliders/toggles, touch-friendly on 390px mobile, static conclusion note in `@media print`).
 4. **3-Question Self-Check + Copyable Feedback Loop**:
-   - End with 3 concrete, non-open-ended multiple-choice questions with instant plain-language explanations.
-   - Once all 3 are answered, display a **"Copy Today's Learning Feedback"** button that copies a concise 1-line summary (title + score + next-step hint) so the user can paste it straight back to their local AI agent to update `learning-log.md`.
-
----
-
-## 4. Local Output & Learning Log Loop
-
-Save each issue cleanly under `./issues/<YYYY-MM-DD-slug>/`:
-1. `index.md` — clean Markdown edition with TL;DR, full text, glossary, and verified references.
-2. `index.html` — self-contained single-file local HTML reader (light/dark toggle, inline SVG diagrams, interactive micro-lab, 3-question quiz with copyable feedback, and clean `@media print` A4 morning-brief layout; zero external CDN dependencies).
-3. Append a sanitized summary row to `learning-log.md` (date, slug, track `70%` or `30%`, core concepts, and space for quiz score feedback).
-4. Print the local file path (or `http://127.0.0.1` preview command) along with the title and a 1-sentence hook so the user can open and read in 8 minutes.
+   - End with 3 concrete, non-open-ended multiple-choice questions with instant plain-language explanations;
+   - Upon completing all 3, reveal a **"Copy Today's Learning Feedback"** button copying a concise 1-line summary (title + score + next-step hint) that the user can paste right back to the agent to update `learning-log.md` and tune tomorrow's difficulty.
+5. **Local Output (`./issues/<YYYY-MM-DD-slug>/`)**:
+   - `index.md` — clean Markdown brief with TL;DR, glossary, and verified sources;
+   - `index.html` — standalone single-file local HTML reader (light/dark toggle, inline SVG diagrams, interactive micro-lab, 3-question quiz + copyable feedback, and `@media print` A4 morning-newspaper layout; zero external CDN dependencies);
+   - Append a sanitized row to `learning-log.md` and share the local path, title, and 1-sentence hook with the user.
