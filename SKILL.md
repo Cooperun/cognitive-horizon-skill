@@ -78,5 +78,45 @@ Select **one** fresh topic per issue:
    - Upon completing all 3, reveal a **"Copy Today's Learning Feedback"** button copying a concise 1-line summary (title + score + next-step hint) that the user can paste right back to the agent to update `learning-log.md` and tune tomorrow's difficulty.
 5. **Local Output (`./issues/<YYYY-MM-DD-slug>/`)**:
    - `index.md` — clean Markdown brief with TL;DR, glossary, and verified sources;
-   - `index.html` — standalone single-file local HTML reader (light/dark toggle, inline SVG diagrams, interactive micro-lab, 3-question quiz + copyable feedback, and `@media print` A4 morning-newspaper layout; zero external CDN dependencies);
+   - `index.html` — standalone single-file local HTML reader built strictly to the **Local Reader UI & Inline Glossary Spec** below (zero external CDN dependencies);
    - Append a sanitized row to `learning-log.md` and share the local path, title, and 1-sentence hook with the user.
+
+---
+
+## Local Reader UI & Inline Glossary Spec（基础清爽单篇阅读版式与术语划线交互规范）
+
+When generating `index.html` for a local single-issue morning brief, follow these concrete rules so every issue looks clean, readable, and rock-solid out of the box:
+
+### 1. Inline Underlined Glossary（术语划线解释交互）
+- **Subtle Inline Marking**: Pick **5–8 core or unfamiliar terms** in the article body and render each as an accessible `<button type="button" class="glossary-term">` styled with a gentle dashed underline (`border-bottom: 1.5px dashed`) so it never competes visually with body copy.
+- **Zero-Disruption Popover / Inline Card**: On click or keyboard activation (`Enter` / `Space`), smoothly expand a compact plain-language annotation card right below the paragraph (or floating popover) containing:
+  1. Term name (plus optional English original);
+  2. **1-sentence everyday analogy** (生活大白话类比);
+  3. **1-sentence core principle** (核心原理直觉);
+  4. Dismissible via close button, clicking outside, or pressing `Esc` — **never** navigate away and avoid jarring layout shifts.
+- **Print Appendix**: Under `@media print`, automatically remove interactive chrome and consolidate all defined terms into a clean **"核心词条附注" (Key Terms Appendix)** section at the end of the article so the printed morning brief reads completely on paper.
+
+### 2. Clean Minimal Single-Issue Reader（基础清爽单篇阅读版式）
+- **Golden Single-Column Typography**:
+  - Center prose inside `max-width: 680px` with generous horizontal padding and breathing whitespace;
+  - Comfortable body size `16px–17px` and relaxed `line-height: 1.85`;
+  - Zero external webfont requests — use the clean native system font stack: `-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif`.
+- **Restrained Light / Dark Dual Theme**:
+  - Drive every surface, text color, border, diagram, and micro-lab with semantic CSS custom properties:
+    - **Light**: warm paper-clean canvas (`#FFFFFF` / `#F7F7F5`) + deep ink (`#1D1D1F`);
+    - **Dark**: calm charcoal canvas (`#121214`) + soft ivory ink (`#E5E5EA`);
+  - Provide a 1-click theme toggle persisted to `localStorage` and guarantee **WCAG AA** contrast across both modes.
+- **Clean Component Hierarchy (Top to Bottom)**:
+  1. Slim top reading progress bar;
+  2. Minimal top-right controls: Light/Dark theme toggle + **"打印早报" (`window.print()`)** button;
+  3. **30-second TL;DR summary card** right below the title/subtitle;
+  4. Story prose with dual-theme adaptive **inline SVG diagrams + captions** and one clean, rounded **interactive micro-lab container**;
+  5. **3-question self-check quiz + 1-click "Copy Today's Learning Feedback"** placed **before** the **"延伸阅读与参考来源" (Further Reading & Verified References)** section so readers test intuition while it is freshest.
+- **Mobile & Standalone Baseline**:
+  - **Zero horizontal overflow at `390px`** mobile width;
+  - Interactive touch targets `>= 44px` height;
+  - **Single self-contained HTML file** with inline CSS/JS/SVG and **zero external CDN dependencies**.
+
+### 3. Scope Boundary（边界声明）
+This spec focuses exclusively on delivering a clean, dependable, zero-dependency single-issue local reader — intentionally lightweight without complex multi-page site frameworks or heavy animation engines.
+
